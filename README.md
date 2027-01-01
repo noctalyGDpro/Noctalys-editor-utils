@@ -21,3 +21,16 @@ The source files are intentionally flat under `src/` to match the repository lay
 - Cleaner does not delete trigger objects. It reports orphan/broken trigger cases only.
 - Object pointers in the undo snapshot are valid only while the same editor session remains alive. The popup is owned by the editor workflow; close/reopen the editor to discard undo state.
 - Review generated Geode v6.2.1 bindings for all GD member access when changing target bindings.
+
+
+## Module 5 — Smart Batch / Detail Optimizer
+
+- Scans `LevelEditorLayer::m_objects` with `CCArrayExt<GameObject*>`.
+- Flags possible duplicate groups using object ID, position, rotation, scale, and content size.
+- Displays an estimated High Detail / Low Detail count difference.
+- Allows selecting all detected duplicate groups or clearing the selection.
+- Can mark the extra object copies in selected groups as High Detail.
+- Captures the prior High Detail flags in memory before changing any object and provides an Undo action.
+- Does not delete objects. Exact transform matches are suggestions and may be intentional overlaps.
+
+`GameObject::m_objectID` and `GameObject::m_isHighDetail` are used with explicit `TODO(VERIFY-BINDINGS)` notes to cross-check the generated Geode v6.2.1 GD 2.2091 headers for both platforms. This environment does not contain the Geode SDK, so this phase is source-prepared but not locally compiled.

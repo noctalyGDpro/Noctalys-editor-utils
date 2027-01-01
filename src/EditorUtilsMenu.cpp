@@ -1,6 +1,7 @@
 #include "EditorUtilsMenu.hpp"
 #include "IdCleanerPopup.hpp"
 #include "HeatmapOverlay.hpp"
+#include "OptimizerPopup.hpp"
 
 using namespace geode::prelude;
 
@@ -15,7 +16,7 @@ EditorUtilsMenu* EditorUtilsMenu::create() {
 }
 
 bool EditorUtilsMenu::init() {
-    if (!Popup::init(260.f, 190.f)) {
+    if (!Popup::init(280.f, 235.f)) {
         return false;
     }
 
@@ -38,14 +39,21 @@ bool EditorUtilsMenu::init() {
         this,
         menu_selector(EditorUtilsMenu::onToggleHeatmap)
     );
-    if (!heatmapButton) {
+    auto* optimizerButton = CCMenuItemSpriteExtra::create(
+        ButtonSprite::create("Smart Optimizer", 150.f, true, "bigFont.fnt", "GJ_button_01.png", 30.f, 0.7f),
+        this,
+        menu_selector(EditorUtilsMenu::onOptimizer)
+    );
+    if (!heatmapButton || !optimizerButton) {
         return false;
     }
     heatmapButton->setID("heatmap-toggle-button");
+    optimizerButton->setID("optimizer-button");
 
     menu->addChild(cleanerButton);
     menu->addChild(heatmapButton);
-    menu->setContentSize({ 190.f, 90.f });
+    menu->addChild(optimizerButton);
+    menu->setContentSize({ 190.f, 140.f });
     menu->setLayout(
         AxisLayout::create(Axis::Column)
             ->setGap(8.f)
@@ -54,7 +62,7 @@ bool EditorUtilsMenu::init() {
             ->setCrossAxisAlignment(AxisAlignment::Center)
     );
     menu->updateLayout();
-    menu->setPosition({ 130.f, 82.f });
+    menu->setPosition({ 140.f, 112.f });
     this->addChild(menu);
 
     return true;
@@ -71,4 +79,8 @@ void EditorUtilsMenu::onToggleHeatmap(CCObject*) {
         enabled ? "Heatmap overlay enabled." : "Heatmap overlay disabled.",
         "OK"
     )->show();
+}
+
+void EditorUtilsMenu::onOptimizer(CCObject*) {
+    OptimizerPopup::create()->show();
 }
