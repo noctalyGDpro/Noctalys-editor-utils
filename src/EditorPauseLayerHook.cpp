@@ -19,7 +19,7 @@ class $modify(NoctalyEditorPauseLayer, EditorPauseLayer) {
         }
         if (!icon) return;
 
-        icon->setScale(0.082f);
+        icon->setScale(0.12f);
         auto* button = CCMenuItemSpriteExtra::create(
             icon,
             this,
@@ -29,8 +29,11 @@ class $modify(NoctalyEditorPauseLayer, EditorPauseLayer) {
         button->setID("noctaly-editor-utils-button");
 
         sideMenu->addChild(button);
-        sideMenu->setContentSize({60.f, 60.f});
-        sideMenu->setPosition({winSize.width - 42.f, 42.f});
+        sideMenu->setContentSize({84.f, 84.f});
+        sideMenu->ignoreAnchorPointForPosition(false);
+        sideMenu->setAnchorPoint({0.f, 0.f});
+        button->setPosition({42.f, 42.f});
+        sideMenu->setPosition({winSize.width - 84.f, 0.f});
         this->addChild(sideMenu, 1000);
     }
 

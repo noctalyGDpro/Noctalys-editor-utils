@@ -13,23 +13,27 @@
 #include "BatchScalePopup.hpp"
 #include "ObjectMirrorPopup.hpp"
 
+#include <Geode/ui/ScrollLayer.hpp>
+#include <algorithm>
+#include <iterator>
+
 using namespace geode::prelude;
 
 namespace {
 CCMenuItemSpriteExtra* menuButton(
     char const* title,
+    float width,
     CCObject* target,
-    SEL_MenuHandler callback,
-    char const* frame = "GJ_button_05.png"
+    SEL_MenuHandler callback
 ) {
     auto* sprite = ButtonSprite::create(
         title,
-        212.f,
+        width,
         true,
         "bigFont.fnt",
-        frame,
-        36.f,
-        0.70f
+        "GJ_button_05.png",
+        34.f,
+        0.62f
     );
     if (!sprite) return nullptr;
     return CCMenuItemSpriteExtra::create(sprite, target, callback);
@@ -47,57 +51,99 @@ EditorUtilsMenu* EditorUtilsMenu::create() {
 }
 
 bool EditorUtilsMenu::init() {
-    // Wider, taller layout inspired by the Eclipse menu. The two-column grid
-    // keeps the available tools visible without shrinking them into a tiny list.
-    if (!Popup::init(560.f, 370.f)) return false;
+    // Eclipse-inspired proportions: keep the window inside the actual game
+    // viewport instead of using fixed dimensions that can crop on Android.
+    auto const screenSize = CCDirector::sharedDirector()->getWinSize();
+    float const popupWidth = std::min(500.f, screenSize.width * 0.72f);
+    float const popupHeight = std::min(300.f, screenSize.height * 0.82f);
+    if (!Popup::init(popupWidth, popupHeight)) return false;
+
     setTitle("Editor Utils");
+    auto const size = m_mainLayer->getContentSize();
 
-    auto* menu = CCMenu::create();
-    if (!menu) return false;
-    menu->setPosition({0.f, 0.f});
+    // Scroll area leaves room for the title and Help control, while keeping
+    // enough padding around the outside so the popup never feels cramped.
+    float const scrollWidth = size.width - 38.f;
+    float const scrollHeight = size.height - 82.f;
+    auto* scroll = ScrollLayer::create({ scrollWidth, scrollHeight });
+    if (!scroll) return false;
+    scroll->ignoreAnchorPointForPosition(false);
+    scroll->setAnchorPoint({ 0.f, 0.f });
+    scroll->setPosition({ 19.f, 24.f });
+    m_mainLayer->addChild(scroll, 2);
 
-    auto add = [&](char const* title, float x, float y, SEL_MenuHandler callback) {
-        auto* button = menuButton(title, this, callback);
-        if (!button) return false;
-        button->setPosition({x, y});
-        menu->addChild(button);
-        return true;
+    struct ToolEntry {
+        char const* title;
+        SEL_MenuHandler callback;
+    };
+    ToolEntry const tools[] = {
+        { "Dead-ID Cleaner", menu_selector(EditorUtilsMenu::onIdCleaner) },
+        { "Toggle Heatmap", menu_selector(EditorUtilsMenu::onToggleHeatmap) },
+        { "Smart Optimizer", menu_selector(EditorUtilsMenu::onOptimizer) },
+        { "Beat Markers", menu_selector(EditorUtilsMenu::onBeatMarkers) },
+        { "Sync Calibrator", menu_selector(EditorUtilsMenu::onSyncCalibrator) },
+        { "Smart Alignment", menu_selector(EditorUtilsMenu::onSmartAlignment) },
+        { "Smart Grouping", menu_selector(EditorUtilsMenu::onSmartGrouping) },
+        { "ID Search/Replace", menu_selector(EditorUtilsMenu::onObjectSearchReplace) },
+        { "Batch Nudge", menu_selector(EditorUtilsMenu::onBatchTransform) },
+        { "Level Audit", menu_selector(EditorUtilsMenu::onLevelAudit) },
+        { "Batch Rotate", menu_selector(EditorUtilsMenu::onBatchRotate) },
+        { "Batch Scale", menu_selector(EditorUtilsMenu::onBatchScale) },
+        { "Mirror Objects", menu_selector(EditorUtilsMenu::onObjectMirror) },
     };
 
-    // Seven rows, with the final row containing the thirteenth tool.
-    // The button width and row spacing are sized for touch input on Android.
-    float const leftX = 142.f;
-    float const rightX = 418.f;
-    float const firstY = 286.f;
-    float const rowGap = 40.f;
+    // Two columns, with larger row gaps. The scroll layer reveals the first
+    // rows and lets the player swipe to the remaining tools.
+    constexpr float rowHeight = 42.f;
+    constexpr float rowGap = 13.f;
+    constexpr float topPadding = 10.f;
+    constexpr float bottomPadding = 10.f;
+    constexpr float columnGap = 14.f;
+    constexpr size_t columnCount = 2;
+    size_t const rowCount = (std::size(tools) + columnCount - 1) / columnCount;
+    float const contentHeight = topPadding + bottomPadding +
+        static_cast<float>(rowCount) * rowHeight +
+        static_cast<float>(rowCount - 1) * rowGap;
 
-    if (!add("Dead-ID Cleaner", leftX, firstY, menu_selector(EditorUtilsMenu::onIdCleaner)) ||
-        !add("Toggle Heatmap", rightX, firstY, menu_selector(EditorUtilsMenu::onToggleHeatmap)) ||
-        !add("Smart Optimizer", leftX, firstY - rowGap, menu_selector(EditorUtilsMenu::onOptimizer)) ||
-        !add("Beat Markers", rightX, firstY - rowGap, menu_selector(EditorUtilsMenu::onBeatMarkers)) ||
-        !add("Sync Calibrator", leftX, firstY - rowGap * 2.f, menu_selector(EditorUtilsMenu::onSyncCalibrator)) ||
-        !add("Smart Alignment", rightX, firstY - rowGap * 2.f, menu_selector(EditorUtilsMenu::onSmartAlignment)) ||
-        !add("Smart Grouping", leftX, firstY - rowGap * 3.f, menu_selector(EditorUtilsMenu::onSmartGrouping)) ||
-        !add("ID Search/Replace", rightX, firstY - rowGap * 3.f, menu_selector(EditorUtilsMenu::onObjectSearchReplace)) ||
-        !add("Batch Nudge", leftX, firstY - rowGap * 4.f, menu_selector(EditorUtilsMenu::onBatchTransform)) ||
-        !add("Level Audit", rightX, firstY - rowGap * 4.f, menu_selector(EditorUtilsMenu::onLevelAudit)) ||
-        !add("Batch Rotate", leftX, firstY - rowGap * 5.f, menu_selector(EditorUtilsMenu::onBatchRotate)) ||
-        !add("Batch Scale", rightX, firstY - rowGap * 5.f, menu_selector(EditorUtilsMenu::onBatchScale)) ||
-        !add("Mirror Objects", leftX, firstY - rowGap * 6.f, menu_selector(EditorUtilsMenu::onObjectMirror))) {
-        return false;
+    scroll->m_contentLayer->setContentSize({ scrollWidth, contentHeight });
+
+    auto* toolsMenu = CCMenu::create();
+    if (!toolsMenu) return false;
+    toolsMenu->setContentSize({ scrollWidth, contentHeight });
+    toolsMenu->ignoreAnchorPointForPosition(false);
+    toolsMenu->setAnchorPoint({ 0.f, 0.f });
+    toolsMenu->setPosition({ 0.f, 0.f });
+    scroll->m_contentLayer->addChild(toolsMenu);
+
+    float const buttonWidth = (scrollWidth - columnGap) / 2.f;
+    float const leftX = buttonWidth / 2.f;
+    float const rightX = leftX + buttonWidth + columnGap;
+
+    for (size_t i = 0; i < std::size(tools); ++i) {
+        size_t const row = i / columnCount;
+        size_t const column = i % columnCount;
+        float const y = contentHeight - topPadding - rowHeight / 2.f -
+            static_cast<float>(row) * (rowHeight + rowGap);
+        float const x = column == 0 ? leftX : rightX;
+
+        auto* button = menuButton(tools[i].title, buttonWidth, this, tools[i].callback);
+        if (!button) return false;
+        button->setPosition({ x, y });
+        toolsMenu->addChild(button);
     }
 
-    m_mainLayer->addChild(menu);
+    scroll->scrollToTop();
 
-    // Large, easy-to-find Help control in the upper-right corner.
+    // Keep Help visible above the scrolling tool list, like Eclipse's
+    // persistent toolbar controls.
     auto* helpSprite = ButtonSprite::create(
         "?",
-        42.f,
+        34.f,
         true,
         "bigFont.fnt",
         "GJ_button_05.png",
-        34.f,
-        0.9f
+        32.f,
+        0.85f
     );
     if (!helpSprite) return false;
     auto* help = CCMenuItemSpriteExtra::create(
@@ -107,13 +153,16 @@ bool EditorUtilsMenu::init() {
     );
     if (!help) return false;
     help->setID("editor-utils-help-button");
-    help->setPosition({520.f, 326.f});
+    help->setPosition({ size.width - 27.f, size.height - 24.f });
 
-    auto* helpMenu = CCMenu::create();
-    if (!helpMenu) return false;
-    helpMenu->setPosition({0.f, 0.f});
-    helpMenu->addChild(help);
-    m_mainLayer->addChild(helpMenu, 10);
+    auto* topMenu = CCMenu::create();
+    if (!topMenu) return false;
+    topMenu->setContentSize(size);
+    topMenu->ignoreAnchorPointForPosition(false);
+    topMenu->setAnchorPoint({ 0.f, 0.f });
+    topMenu->setPosition({ 0.f, 0.f });
+    topMenu->addChild(help);
+    m_mainLayer->addChild(topMenu, 10);
     return true;
 }
 
