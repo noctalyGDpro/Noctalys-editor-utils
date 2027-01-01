@@ -34,3 +34,13 @@ The source files are intentionally flat under `src/` to match the repository lay
 - Does not delete objects. Exact transform matches are suggestions and may be intentional overlaps.
 
 `GameObject::m_objectID` and `GameObject::m_isHighDetail` are used with explicit `TODO(VERIFY-BINDINGS)` notes to cross-check the generated Geode v6.2.1 GD 2.2091 headers for both platforms. This environment does not contain the Geode SDK, so this phase is source-prepared but not locally compiled.
+
+
+## Module 6 — Beat-Snap & Drop Marker Generator
+
+- Adds a Beat Markers entry to the Editor Utils popup.
+- Provides BPM, millisecond offset, and transient interval controls.
+- Draws temporary color-coded vertical guide lines over the editor.
+- Does not create or modify gameplay objects or saved level data.
+- The editor-units-per-second conversion is an approximate configurable constant and should be calibrated against the current editor/game speed before treating marker placement as exact audio synchronization.
+- This source has not yet been compiled against the user's local Geode SDK build; validate both Windows x64 and Android arm64 in CI.

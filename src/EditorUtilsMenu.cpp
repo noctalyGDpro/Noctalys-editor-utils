@@ -2,6 +2,7 @@
 #include "IdCleanerPopup.hpp"
 #include "HeatmapOverlay.hpp"
 #include "OptimizerPopup.hpp"
+#include "BeatMarkerTool.hpp"
 
 using namespace geode::prelude;
 
@@ -44,16 +45,23 @@ bool EditorUtilsMenu::init() {
         this,
         menu_selector(EditorUtilsMenu::onOptimizer)
     );
-    if (!heatmapButton || !optimizerButton) {
+    auto* beatButton = CCMenuItemSpriteExtra::create(
+        ButtonSprite::create("Beat Markers", 150.f, true, "bigFont.fnt", "GJ_button_05.png", 30.f, 0.7f),
+        this,
+        menu_selector(EditorUtilsMenu::onBeatMarkers)
+    );
+    if (!heatmapButton || !optimizerButton || !beatButton) {
         return false;
     }
     heatmapButton->setID("heatmap-toggle-button");
     optimizerButton->setID("optimizer-button");
+    beatButton->setID("beat-marker-button");
 
     menu->addChild(cleanerButton);
     menu->addChild(heatmapButton);
     menu->addChild(optimizerButton);
-    menu->setContentSize({ 190.f, 140.f });
+    menu->addChild(beatButton);
+    menu->setContentSize({ 190.f, 180.f });
     menu->setLayout(
         AxisLayout::create(Axis::Column)
             ->setGap(8.f)
@@ -83,4 +91,8 @@ void EditorUtilsMenu::onToggleHeatmap(CCObject*) {
 
 void EditorUtilsMenu::onOptimizer(CCObject*) {
     OptimizerPopup::create()->show();
+}
+
+void EditorUtilsMenu::onBeatMarkers(CCObject*) {
+    BeatMarkerTool::create()->show();
 }

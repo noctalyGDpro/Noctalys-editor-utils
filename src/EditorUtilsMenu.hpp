@@ -13,4 +13,5 @@ private:
     void onIdCleaner(cocos2d::CCObject* sender);
     void onToggleHeatmap(cocos2d::CCObject* sender);
     void onOptimizer(cocos2d::CCObject* sender);
+    void onBeatMarkers(cocos2d::CCObject* sender);
 };
