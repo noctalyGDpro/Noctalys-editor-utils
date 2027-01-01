@@ -1,5 +1,6 @@
 #include "EditorUtilsMenu.hpp"
-#include "IdCleanerPopup.hpp"\n#include "HeatmapOverlay.hpp"
+#include "IdCleanerPopup.hpp"
+#include "HeatmapOverlay.hpp"
 
 using namespace geode::prelude;
 

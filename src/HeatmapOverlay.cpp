@@ -62,8 +62,6 @@ bool HeatmapOverlay::init() {
     this->addChild(m_countLabel, 2);
 
     this->setID("noctaly-editor-utils-heatmap");
-    this->setTouchEnabled(false);
-    this->setKeyboardEnabled(false);
     this->setZOrder(10000);
     return true;
 }
