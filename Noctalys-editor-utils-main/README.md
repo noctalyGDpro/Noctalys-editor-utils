@@ -85,3 +85,17 @@ The source files are intentionally flat under `src/` to match the repository lay
 - Apply changes the matching objects' object IDs; Undo restores the previous IDs from the latest operation.
 - This version searches object IDs only. Group-ID and color-channel search, visual highlighting, and multi-result selection are not implemented.
 - Save the level in Geometry Dash to keep applied changes. Test in a copy of the level first.
+
+
+## Module 11 — Batch Position Nudge
+- Choose a target object ID and a movement step (1, 5, or 10 editor units).
+- Preview shows how many objects match the target ID without moving anything.
+- Left, Right, Up, and Down move all matching objects by the selected step.
+- Undo restores the positions from the latest batch nudge.
+- Test on a copy of the level and save in Geometry Dash to keep changes.
+
+## Module 12 — Level Object Audit
+- Read-only scan of total objects, unique object IDs, and High Detail versus normal objects.
+- Shows the 12 most common object IDs and approximate position bounds.
+- Rescan refreshes the report after edits.
+- This module does not modify the level.

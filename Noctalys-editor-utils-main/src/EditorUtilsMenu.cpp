@@ -7,6 +7,8 @@
 #include "SmartAlignmentPopup.hpp"
 #include "SmartGroupingPopup.hpp"
 #include "ObjectSearchReplacePopup.hpp"
+#include "BatchTransformPopup.hpp"
+#include "LevelAuditPopup.hpp"
 
 using namespace geode::prelude;
 
@@ -44,7 +46,9 @@ bool EditorUtilsMenu::init() {
         !add("Sync Calibrator", menu_selector(EditorUtilsMenu::onSyncCalibrator)) ||
         !add("Smart Alignment", menu_selector(EditorUtilsMenu::onSmartAlignment)) ||
         !add("Smart Grouping", menu_selector(EditorUtilsMenu::onSmartGrouping)) ||
-        !add("ID Search/Replace", menu_selector(EditorUtilsMenu::onObjectSearchReplace))) return false;
+        !add("ID Search/Replace", menu_selector(EditorUtilsMenu::onObjectSearchReplace)) ||
+        !add("Batch Nudge", menu_selector(EditorUtilsMenu::onBatchTransform)) ||
+        !add("Level Audit", menu_selector(EditorUtilsMenu::onLevelAudit))) return false;
 
     menu->setContentSize({190.f, 238.f});
     menu->setLayout(AxisLayout::create(Axis::Column)->setGap(7.f)->setAutoScale(true)
@@ -77,6 +81,8 @@ void EditorUtilsMenu::onSyncCalibrator(CCObject*) { SyncCalibratorPopup::create(
 void EditorUtilsMenu::onSmartAlignment(CCObject*) { SmartAlignmentPopup::create()->show(); }
 void EditorUtilsMenu::onSmartGrouping(CCObject*) { SmartGroupingPopup::create()->show(); }
 void EditorUtilsMenu::onObjectSearchReplace(CCObject*) { ObjectSearchReplacePopup::create()->show(); }
+void EditorUtilsMenu::onBatchTransform(CCObject*) { BatchTransformPopup::create()->show(); }
+void EditorUtilsMenu::onLevelAudit(CCObject*) { LevelAuditPopup::create()->show(); }
 void EditorUtilsMenu::onHelp(CCObject*) {
     FLAlertLayer::create(
         "Editor Utils Guide",

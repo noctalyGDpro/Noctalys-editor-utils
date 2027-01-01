@@ -15,5 +15,7 @@ private:
     void onSmartAlignment(cocos2d::CCObject* sender);
     void onSmartGrouping(cocos2d::CCObject* sender);
     void onObjectSearchReplace(cocos2d::CCObject* sender);
+    void onBatchTransform(cocos2d::CCObject* sender);
+    void onLevelAudit(cocos2d::CCObject* sender);
     void onHelp(cocos2d::CCObject* sender);
 };
