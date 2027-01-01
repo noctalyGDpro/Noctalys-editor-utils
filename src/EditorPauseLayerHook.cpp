@@ -12,14 +12,14 @@ class $modify(NoctalyEditorPauseLayer, EditorPauseLayer) {
         auto* sideMenu = CCMenu::create();
         if (!sideMenu) return;
 
-        // Load the mod's own pink gear logo instead of displaying the text "EU".
+        // Three times the previous 0.12 scale, with a larger hit area.
         auto* icon = CCSprite::create("noctaly-editor-utils-icon.png"_spr);
         if (!icon) {
             icon = CCSprite::createWithSpriteFrameName("GJ_optionsBtn_001.png");
         }
         if (!icon) return;
 
-        icon->setScale(0.12f);
+        icon->setScale(0.36f);
         auto* button = CCMenuItemSpriteExtra::create(
             icon,
             this,
@@ -28,12 +28,13 @@ class $modify(NoctalyEditorPauseLayer, EditorPauseLayer) {
         if (!button) return;
         button->setID("noctaly-editor-utils-button");
 
+        constexpr float menuSize = 252.f;
         sideMenu->addChild(button);
-        sideMenu->setContentSize({84.f, 84.f});
+        sideMenu->setContentSize({ menuSize, menuSize });
         sideMenu->ignoreAnchorPointForPosition(false);
-        sideMenu->setAnchorPoint({0.f, 0.f});
-        button->setPosition({42.f, 42.f});
-        sideMenu->setPosition({winSize.width - 84.f, 0.f});
+        sideMenu->setAnchorPoint({ 0.f, 0.f });
+        button->setPosition({ menuSize / 2.f, menuSize / 2.f });
+        sideMenu->setPosition({ winSize.width - menuSize, 0.f });
         this->addChild(sideMenu, 1000);
     }
 

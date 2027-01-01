@@ -15,7 +15,7 @@ The source files are intentionally flat under `src/` to match the repository lay
 - Editor pause menu launcher.
 - Editor Utils popup.
 - Id Cleaner scan/report and safe unused-group assignment cleanup with in-memory undo.
-- Other feature modules remain isolated stubs until their individual implementations are added and tested.
+- The popup exposes 13 tool entries, with each feature implementation kept in its own source module.
 
 ## Safety / binding notes
 - Cleaner does not delete trigger objects. It reports orphan/broken trigger cases only.
@@ -122,3 +122,12 @@ The source files are intentionally flat under `src/` to match the repository lay
 - Undo restores previous positions. This changes positions only; it does not flip sprite artwork or rotate objects.
 
 All three tools operate on every object with the chosen Object ID, not on the editor's current selection. Preview before applying and test on a duplicate level. Changes are in the current editor session until the level is saved in Geometry Dash.
+
+
+## Version 1.0.5 — Eclipse-style UI pass
+- Reduced the Editor Utils popup height so it stays inside the editor viewport.
+- Kept the two-column tool list scrollable and gave rows more vertical spacing.
+- Replaced plain tool launch buttons with Geometry Dash's native square check togglers. One-shot tools open their own panels and use the checkbox as a selection indicator. Heatmap is the true on/off overlay toggle.
+- Replaced the tall Help alert with a compact, one-feature-at-a-time guide. The next-feature button stays at the middle-right, with a previous button on the left.
+- Increased the bottom-right gear launcher sprite scale from 0.12 to 0.36 and enlarged its touch target.
+- This source has not been compiled in this environment. Validate Windows x64 and Android arm64 with GitHub Actions before installing.
