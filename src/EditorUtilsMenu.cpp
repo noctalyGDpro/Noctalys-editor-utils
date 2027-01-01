@@ -1,5 +1,5 @@
 #include "EditorUtilsMenu.hpp"
-#include "IdCleanerPopup.hpp"
+#include "IdCleanerPopup.hpp"\n#include "HeatmapOverlay.hpp"
 
 using namespace geode::prelude;
 
@@ -32,8 +32,19 @@ bool EditorUtilsMenu::init() {
     );
     cleanerButton->setID("id-cleaner-button");
 
+    auto* heatmapButton = CCMenuItemSpriteExtra::create(
+        ButtonSprite::create("Toggle Heatmap", 150.f, true, "bigFont.fnt", "GJ_button_05.png", 30.f, 0.7f),
+        this,
+        menu_selector(EditorUtilsMenu::onToggleHeatmap)
+    );
+    if (!heatmapButton) {
+        return false;
+    }
+    heatmapButton->setID("heatmap-toggle-button");
+
     menu->addChild(cleanerButton);
-    menu->setContentSize({ 190.f, 50.f });
+    menu->addChild(heatmapButton);
+    menu->setContentSize({ 190.f, 90.f });
     menu->setLayout(
         AxisLayout::create(Axis::Column)
             ->setGap(8.f)
@@ -50,4 +61,13 @@ bool EditorUtilsMenu::init() {
 
 void EditorUtilsMenu::onIdCleaner(CCObject*) {
     IdCleanerPopup::create()->show();
+}
+
+void EditorUtilsMenu::onToggleHeatmap(CCObject*) {
+    bool const enabled = HeatmapOverlay::toggleForCurrentEditor();
+    FLAlertLayer::create(
+        "Editor Heatmap",
+        enabled ? "Heatmap overlay enabled." : "Heatmap overlay disabled.",
+        "OK"
+    )->show();
 }
