@@ -6,7 +6,7 @@
 using namespace geode::prelude;
 namespace {
 CCMenuItemSpriteExtra* btButton(char const* t,CCObject* o,SEL_MenuHandler cb,float w=88.f){
- auto* s=ButtonSprite::create(t,w,true,"bigFont.fnt","GJ_button_05.png",26.f,.62f);
+ auto* s=ButtonSprite::create(t,w,true,"bigFont.fnt","GJ_button_01.png",26.f,.62f);
  return s?CCMenuItemSpriteExtra::create(s,o,cb):nullptr;
 }}
 BatchTransformPopup* BatchTransformPopup::create(){auto*p=new BatchTransformPopup();if(p&&p->init()){p->autorelease();return p;}CC_SAFE_DELETE(p);return nullptr;}

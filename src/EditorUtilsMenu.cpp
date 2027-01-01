@@ -60,19 +60,19 @@ bool EditorUtilsMenu::init() {
         SEL_MenuHandler callback;
     };
     ToolEntry const tools[] = {
-        { "Dead-ID Cleaner", menu_selector(EditorUtilsMenu::onIdCleaner) },
+        { "ID Cleaner", menu_selector(EditorUtilsMenu::onIdCleaner) },
         { "Heatmap", menu_selector(EditorUtilsMenu::onToggleHeatmap) },
-        { "Smart Optimizer", menu_selector(EditorUtilsMenu::onOptimizer) },
+        { "Optimizer", menu_selector(EditorUtilsMenu::onOptimizer) },
         { "Beat Markers", menu_selector(EditorUtilsMenu::onBeatMarkers) },
         { "Sync Calibrator", menu_selector(EditorUtilsMenu::onSyncCalibrator) },
-        { "Smart Alignment", menu_selector(EditorUtilsMenu::onSmartAlignment) },
-        { "Smart Grouping", menu_selector(EditorUtilsMenu::onSmartGrouping) },
-        { "ID Search/Replace", menu_selector(EditorUtilsMenu::onObjectSearchReplace) },
+        { "Smart Align", menu_selector(EditorUtilsMenu::onSmartAlignment) },
+        { "Smart Group", menu_selector(EditorUtilsMenu::onSmartGrouping) },
+        { "ID Replace", menu_selector(EditorUtilsMenu::onObjectSearchReplace) },
         { "Batch Nudge", menu_selector(EditorUtilsMenu::onBatchTransform) },
         { "Level Audit", menu_selector(EditorUtilsMenu::onLevelAudit) },
         { "Batch Rotate", menu_selector(EditorUtilsMenu::onBatchRotate) },
         { "Batch Scale", menu_selector(EditorUtilsMenu::onBatchScale) },
-        { "Mirror Objects", menu_selector(EditorUtilsMenu::onObjectMirror) },
+        { "Mirror", menu_selector(EditorUtilsMenu::onObjectMirror) },
     };
 
     constexpr float rowHeight = 34.f;
@@ -123,16 +123,18 @@ bool EditorUtilsMenu::init() {
             control = heatmapToggle;
         }
         else {
-            auto* gearSprite = ButtonSprite::create(
-                "⚙", 27.f, true, "bigFont.fnt", "GJ_button_05.png", 23.f, 0.62f
+            // Use Geometry Dash's actual options gear sprite. Font glyphs such as
+            // Unicode ⚙ are not consistently present in GD bitmap fonts.
+            auto* gearButton = ButtonSprite::create(
+                "", 30.f, true, "bigFont.fnt", "GJ_button_01.png", 24.f, 0.62f
             );
-            if (!gearSprite) {
-                gearSprite = ButtonSprite::create(
-                    "*", 27.f, true, "bigFont.fnt", "GJ_button_05.png", 23.f, 0.62f
-                );
-            }
-            if (!gearSprite) return false;
-            control = CCMenuItemSpriteExtra::create(gearSprite, this, tools[i].callback);
+            auto* gearIcon = CCSprite::createWithSpriteFrameName("GJ_optionsBtn_001.png");
+            if (!gearButton || !gearIcon) return false;
+            gearIcon->setScale(0.42f);
+            gearIcon->setPosition({ gearButton->getContentSize().width / 2.f,
+                                    gearButton->getContentSize().height / 2.f });
+            gearButton->addChild(gearIcon, 5);
+            control = CCMenuItemSpriteExtra::create(gearButton, this, tools[i].callback);
             if (!control) return false;
         }
 
@@ -143,7 +145,8 @@ bool EditorUtilsMenu::init() {
         auto* label = CCLabelBMFont::create(tools[i].title, "bigFont.fnt");
         if (!label) return false;
         label->setAnchorPoint({ 0.f, 0.5f });
-        label->setScale(0.55f);
+        label->setScale(0.46f);
+        label->setColor(ccc3(255, 255, 255));
         label->setPosition({ cellX - columnWidth / 2.f + 42.f, y });
         toolLabels->addChild(label);
 

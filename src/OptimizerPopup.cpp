@@ -96,22 +96,22 @@ bool OptimizerPopup::init() {
     menu->setPosition({ 0.f, 0.f });
 
     auto* rescan = makeOptimizerButton(
-        "Rescan", this, menu_selector(OptimizerPopup::onRescan), "GJ_button_05.png"
+        "Rescan", this, menu_selector(OptimizerPopup::onRescan), "GJ_button_01.png"
     );
     auto* selectAll = makeOptimizerButton(
-        "Select All", this, menu_selector(OptimizerPopup::onSelectAll), "GJ_button_05.png"
+        "Select All", this, menu_selector(OptimizerPopup::onSelectAll), "GJ_button_01.png"
     );
     auto* clear = makeOptimizerButton(
-        "Clear", this, menu_selector(OptimizerPopup::onClearSelection), "GJ_button_05.png"
+        "Clear", this, menu_selector(OptimizerPopup::onClearSelection), "GJ_button_01.png"
     );
     auto* preview = makeOptimizerButton(
-        "Detail Preview", this, menu_selector(OptimizerPopup::onToggleDetailPreview), "GJ_button_05.png"
+        "Detail Preview", this, menu_selector(OptimizerPopup::onToggleDetailPreview), "GJ_button_01.png"
     );
     auto* apply = makeOptimizerButton(
         "Mark Selected HD", this, menu_selector(OptimizerPopup::onMarkSelectedHighDetail), "GJ_button_01.png"
     );
     auto* undo = makeOptimizerButton(
-        "Undo", this, menu_selector(OptimizerPopup::onUndo), "GJ_button_05.png"
+        "Undo", this, menu_selector(OptimizerPopup::onUndo), "GJ_button_01.png"
     );
 
     if (!rescan || !selectAll || !clear || !preview || !apply || !undo) {
@@ -327,7 +327,7 @@ void OptimizerPopup::rebuildCandidateList() {
             label.str().c_str(),
             this,
             menu_selector(OptimizerPopup::onToggleCandidate),
-            candidate.selected ? "GJ_button_01.png" : "GJ_button_05.png",
+            candidate.selected ? "GJ_button_01.png" : "GJ_button_01.png",
             320.f
         );
         if (!button) {

@@ -147,3 +147,13 @@ All three tools operate on every object with the chosen Object ID, not on the ed
 - Reduced the vertical size of the tallest tool panels and tightened their scroll areas.
 - Kept Geometry Dash 2.2091 as the Windows and Android target.
 - Source prepared for Geode SDK 6.2.1; compile and in-game layout checks are still required on both platforms.
+
+
+## Version 1.2.0 — UI overhaul
+- Replaced font-based gear glyphs in the main tool list with Geometry Dash's native options gear sprite inside square buttons.
+- Shortened tool labels to prevent clipping in the two-column menu.
+- Improved tool-label contrast and spacing.
+- Added a dark report card and clearer section headings to Dead-ID & Orphan Cleaner so scan results are readable against the pink popup.
+- Updated the mod version to 1.2.0.
+
+Build targets remain Geometry Dash 2.2091 for Windows x64 and Android arm64 with Geode SDK 6.2.1. This source has not been compiled locally; verify both targets in GitHub Actions.

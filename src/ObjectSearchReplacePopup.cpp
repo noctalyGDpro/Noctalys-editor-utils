@@ -8,7 +8,7 @@ using namespace geode::prelude;
 
 namespace {
 CCMenuItemSpriteExtra* srButton(char const* label, CCObject* target, SEL_MenuHandler cb, float width=92.f) {
-    auto* sprite=ButtonSprite::create(label,width,true,"bigFont.fnt","GJ_button_05.png",27.f,0.62f);
+    auto* sprite=ButtonSprite::create(label,width,true,"bigFont.fnt","GJ_button_01.png",27.f,0.62f);
     return sprite?CCMenuItemSpriteExtra::create(sprite,target,cb):nullptr;
 }
 }

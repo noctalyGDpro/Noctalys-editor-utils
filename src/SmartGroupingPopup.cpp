@@ -9,7 +9,7 @@ using namespace geode::prelude;
 namespace {
 std::vector<SmartGroupingPopup::Group> s_groups;
 CCMenuItemSpriteExtra* groupButton(char const* label, CCObject* target, SEL_MenuHandler cb, float width=100.f) {
-    auto* sprite = ButtonSprite::create(label, width, true, "bigFont.fnt", "GJ_button_05.png", 26.f, 0.6f);
+    auto* sprite = ButtonSprite::create(label, width, true, "bigFont.fnt", "GJ_button_01.png", 26.f, 0.6f);
     return sprite ? CCMenuItemSpriteExtra::create(sprite, target, cb) : nullptr;
 }
 }

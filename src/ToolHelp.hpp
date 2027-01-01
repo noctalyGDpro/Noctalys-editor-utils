@@ -39,7 +39,7 @@ inline CCMenuItemSpriteExtra* makeToolHelpButton(
 
     auto* handler = ToolHelpHandler::create(title, message);
     auto* sprite = ButtonSprite::create(
-        "?", 24.f, true, "bigFont.fnt", "GJ_button_05.png", 20.f, 0.56f
+        "?", 24.f, true, "bigFont.fnt", "GJ_button_01.png", 20.f, 0.56f
     );
     if (!handler || !sprite) return nullptr;
 

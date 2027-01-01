@@ -9,7 +9,7 @@ using namespace geode::prelude;
 
 namespace {
 CCMenuItemSpriteExtra* alignmentButton(char const* text, CCObject* target, SEL_MenuHandler cb, float width = 78.f) {
-    auto* sprite = ButtonSprite::create(text, width, true, "bigFont.fnt", "GJ_button_05.png", 26.f, 0.62f);
+    auto* sprite = ButtonSprite::create(text, width, true, "bigFont.fnt", "GJ_button_01.png", 26.f, 0.62f);
     return sprite ? CCMenuItemSpriteExtra::create(sprite, target, cb) : nullptr;
 }
 }

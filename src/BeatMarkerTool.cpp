@@ -16,7 +16,7 @@ namespace {
         char const* title,
         CCObject* target,
         SEL_MenuHandler callback,
-        char const* frame = "GJ_button_05.png",
+        char const* frame = "GJ_button_01.png",
         float width = 92.f
     ) {
         auto* sprite = ButtonSprite::create(
@@ -189,7 +189,7 @@ bool BeatMarkerTool::init() {
     );
     auto* clear = makeButton(
         "Clear", this, menu_selector(BeatMarkerTool::onClear),
-        "GJ_button_05.png", 90.f
+        "GJ_button_01.png", 90.f
     );
     if (!generate || !clear) {
         return false;

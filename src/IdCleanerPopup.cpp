@@ -80,15 +80,21 @@ bool IdCleanerPopup::init() {
     }
     scrollContent->setContentSize({ 338.f, 150.f });
 
-    m_reportLabel = CCLabelBMFont::create("Scanning editor objects...", "chatFont.fnt");
+    auto* reportCard = CCLayerColor::create(ccc4(48, 31, 58, 220), 338.f, 150.f);
+    if (!reportCard) return false;
+    reportCard->setPosition({ 26.f, 78.f });
+    m_mainLayer->addChild(reportCard, 0);
+
+    m_reportLabel = CCLabelBMFont::create("SCANNING EDITOR OBJECTS...", "chatFont.fnt");
     if (!m_reportLabel) {
         return false;
     }
     m_reportLabel->setAnchorPoint({ 0.f, 1.f });
     m_reportLabel->setAlignment(kCCTextAlignmentLeft);
-    m_reportLabel->setWidth(326.f);
-    m_reportLabel->setScale(0.55f);
-    m_reportLabel->setPosition({ 6.f, 144.f });
+    m_reportLabel->setWidth(320.f);
+    m_reportLabel->setScale(0.62f);
+    m_reportLabel->setColor(ccc3(255, 255, 255));
+    m_reportLabel->setPosition({ 9.f, 141.f });
     scrollContent->addChild(m_reportLabel);
 
     auto* scroll = extension::CCScrollView::create({ 342.f, 154.f }, scrollContent);
@@ -105,7 +111,7 @@ bool IdCleanerPopup::init() {
     );
     auto* undoSprite = ButtonSprite::create(
         "Undo", 75.f, true, "bigFont.fnt",
-        "GJ_button_05.png", 36.f, 0.65f
+        "GJ_button_01.png", 36.f, 0.65f
     );
     if (!cleanSprite || !undoSprite) {
         return false;
@@ -247,15 +253,16 @@ void IdCleanerPopup::refreshReportText() {
     }
 
     std::ostringstream out;
-    out << "Scan results\n\n";
-    out << "Objects scanned: " << m_report.scannedObjectCount << "\n";
-    out << "Triggers scanned: " << m_report.scannedTriggerCount << "\n\n";
+    out << "SCAN SUMMARY\n\n";
+    out << "Objects checked: " << m_report.scannedObjectCount << "\n";
+    out << "Triggers checked: " << m_report.scannedTriggerCount << "\n\n";
+    out << "POTENTIAL ISSUES\n";
     out << "Unused group IDs: " << m_report.unusedGroupIDs.size() << "\n";
     out << "Orphan trigger targets: " << m_report.orphanTriggerCount << "\n";
     out << "Broken spawn triggers: " << m_report.brokenSpawnTriggerCount << "\n";
-    out << "Spawn targets equal to 0: " << m_report.invalidSpawnTargetCount << "\n\n";
+    out << "Spawn targets set to 0: " << m_report.invalidSpawnTargetCount << "\n\n";
 
-    out << "Unused IDs: ";
+    out << "UNUSED GROUP ID LIST: ";
     if (m_report.unusedGroupIDs.empty()) {
         out << "none";
     }
