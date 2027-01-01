@@ -1,7 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/EditorPauseLayer.hpp>
 
-#include "ui/EditorUtilsMenu.hpp"
+#include "EditorUtilsMenu.hpp"
 
 using namespace geode::prelude;
 

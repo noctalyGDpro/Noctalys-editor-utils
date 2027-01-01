@@ -210,7 +210,10 @@ void IdCleanerPopup::onCleanSelected(CCObject*) {
         return;
     }
 
-    auto self = Ref<IdCleanerPopup>(this);
+    // The confirmation dialog is modal and this popup remains behind it.
+    // Avoid constructing geode::Ref from a raw pointer (unsupported by Geode v6).
+    auto* self = this;
+
     std::ostringstream message;
     message << "Remove " << m_report.unusedGroupIDs.size()
             << " unused group ID assignment(s)?\n\n"
@@ -256,7 +259,7 @@ void IdCleanerPopup::applySafeCleanup() {
         for (int i = 0; i < groupCount; ++i) {
             int const groupID = object->getGroupID(i);
             if (unused.contains(groupID)) {
-                m_lastUndo.push_back({ Ref<GameObject>(object), groupID });
+                m_lastUndo.push_back({ object, groupID });
             }
         }
     }

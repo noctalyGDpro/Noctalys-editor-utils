@@ -1,5 +1,5 @@
 #include "EditorUtilsMenu.hpp"
-#include "modules/IdCleanerPopup.hpp"
+#include "IdCleanerPopup.hpp"
 
 using namespace geode::prelude;
 

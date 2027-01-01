@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Geode/Geode.hpp>
+#include <Geode/binding/GameObject.hpp>
 #include <vector>
 
 class IdCleanerPopup final : public geode::Popup {
@@ -12,7 +13,7 @@ protected:
 
 private:
     struct GroupRemoval {
-        geode::Ref<GameObject> object;
+        GameObject* object = nullptr;
         int groupID = 0;
     };
 

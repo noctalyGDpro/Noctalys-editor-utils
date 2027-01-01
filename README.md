@@ -1,1 +1,23 @@
-# Noctalys-editor-utils
+# Noctaly's Editor Utils — repaired CI baseline
+
+## Targets
+- Geometry Dash 2.2091 (Windows x64 and Android arm64)
+- Geode SDK 6.2.1
+- C++20
+
+## Important layout note
+The source files are intentionally flat under `src/` to match the repository layout shown in the supplied GitHub Actions logs. Includes are correspondingly local (`"EditorUtilsMenu.hpp"`, `"IdCleanerPopup.hpp"`). CMake recursively discovers all `src/*.cpp`.
+
+## CI
+`.github/workflows/build.yml` uses `geode-sdk/build-geode-mod@main` with `Win64` and `Android64`, then combines the platform artifacts.
+
+## Current implementation scope
+- Editor pause menu launcher.
+- Editor Utils popup.
+- Id Cleaner scan/report and safe unused-group assignment cleanup with in-memory undo.
+- Other feature modules remain isolated stubs until their individual implementations are added and tested.
+
+## Safety / binding notes
+- Cleaner does not delete trigger objects. It reports orphan/broken trigger cases only.
+- Object pointers in the undo snapshot are valid only while the same editor session remains alive. The popup is owned by the editor workflow; close/reopen the editor to discard undo state.
+- Review generated Geode v6.2.1 bindings for all GD member access when changing target bindings.
