@@ -10,5 +10,6 @@ protected:
     bool init();
 
 private:
-    void onIdCleaner(cocos2d::CCObject* sender);\n    void onToggleHeatmap(cocos2d::CCObject* sender);
+    void onIdCleaner(cocos2d::CCObject* sender);
+    void onToggleHeatmap(cocos2d::CCObject* sender);
 };
