@@ -4,6 +4,7 @@
 #include "OptimizerPopup.hpp"
 #include "BeatMarkerTool.hpp"
 #include "SyncCalibratorPopup.hpp"
+#include "SmartAlignmentPopup.hpp"
 
 using namespace geode::prelude;
 
@@ -38,9 +39,10 @@ bool EditorUtilsMenu::init() {
         !add("Toggle Heatmap", menu_selector(EditorUtilsMenu::onToggleHeatmap)) ||
         !add("Smart Optimizer", menu_selector(EditorUtilsMenu::onOptimizer)) ||
         !add("Beat Markers", menu_selector(EditorUtilsMenu::onBeatMarkers)) ||
-        !add("Sync Calibrator", menu_selector(EditorUtilsMenu::onSyncCalibrator))) return false;
+        !add("Sync Calibrator", menu_selector(EditorUtilsMenu::onSyncCalibrator)) ||
+        !add("Smart Alignment", menu_selector(EditorUtilsMenu::onSmartAlignment))) return false;
 
-    menu->setContentSize({190.f, 218.f});
+    menu->setContentSize({190.f, 238.f});
     menu->setLayout(AxisLayout::create(Axis::Column)->setGap(7.f)->setAutoScale(true)
         ->setAxisAlignment(AxisAlignment::Center)->setCrossAxisAlignment(AxisAlignment::Center));
     menu->updateLayout();
@@ -68,6 +70,7 @@ void EditorUtilsMenu::onToggleHeatmap(CCObject*) {
 void EditorUtilsMenu::onOptimizer(CCObject*) { OptimizerPopup::create()->show(); }
 void EditorUtilsMenu::onBeatMarkers(CCObject*) { BeatMarkerTool::create()->show(); }
 void EditorUtilsMenu::onSyncCalibrator(CCObject*) { SyncCalibratorPopup::create()->show(); }
+void EditorUtilsMenu::onSmartAlignment(CCObject*) { SmartAlignmentPopup::create()->show(); }
 void EditorUtilsMenu::onHelp(CCObject*) {
     FLAlertLayer::create(
         "Editor Utils Guide",
@@ -76,6 +79,7 @@ void EditorUtilsMenu::onHelp(CCObject*) {
         "<cy>Smart Optimizer</c>: finds exact-transform duplicate candidates and lets you mark extra copies High Detail; it does not delete objects.\n\n"
         "<cy>Beat Markers</c>: draws temporary beat/transient guide lines using BPM and offset settings.\n\n"
         "<cy>Sync Calibrator</c>: adjusts a preview offset in milliseconds, with small/large nudges and session save/restore. It does not change actual song playback.\n\n"
+        "<cy>Smart Alignment</c>: select objects, align their center positions, distribute spacing, and undo the last change.\n\n"
         "Tap a feature button to open it. Close a tool to return to this menu.",
         "Got it"
     )->show();

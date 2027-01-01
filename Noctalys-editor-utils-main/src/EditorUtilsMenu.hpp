@@ -12,5 +12,6 @@ private:
     void onOptimizer(cocos2d::CCObject* sender);
     void onBeatMarkers(cocos2d::CCObject* sender);
     void onSyncCalibrator(cocos2d::CCObject* sender);
+    void onSmartAlignment(cocos2d::CCObject* sender);
     void onHelp(cocos2d::CCObject* sender);
 };

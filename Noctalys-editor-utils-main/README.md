@@ -57,3 +57,13 @@ The source files are intentionally flat under `src/` to match the repository lay
 - The editor pause layer now uses a pink gear icon asset as the Editor Utils launcher, with a built-in fallback icon if the asset cannot be loaded.
 - The Editor Utils popup includes a `?` help button describing each available feature.
 - Validate both Windows x64 and Android arm64 using the repository GitHub Actions workflow; this source has not been compiled in this environment.
+
+
+## Module 8 — Smart Object Alignment
+- Select objects from the current editor object list in the popup.
+- Align selected object center positions to left, right, top, bottom, or the horizontal/vertical center.
+- Distribute three or more selected objects evenly across the horizontal or vertical axis.
+- Undo restores the positions from the most recent alignment/distribution operation.
+- The tool changes object positions in the active editor session; save the level in Geometry Dash if you want to keep the changes.
+- The list currently shows up to 60 objects at once. Align/distribute uses object center positions, not sprite edges.
+- Validate Windows x64 and Android arm64 in GitHub Actions before relying on the build.
