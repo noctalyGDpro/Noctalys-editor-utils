@@ -99,3 +99,26 @@ The source files are intentionally flat under `src/` to match the repository lay
 - Shows the 12 most common object IDs and approximate position bounds.
 - Rescan refreshes the report after edits.
 - This module does not modify the level.
+
+
+## Module 13 — Batch Object Rotation
+- Select a target Object ID using the ID decrement/increment controls.
+- Choose a rotation step of 15, 30, or 45 degrees.
+- Preview captures the matching objects without modifying them.
+- Apply Rotation adds the chosen angle to each matching object's current rotation.
+- Undo restores the previous rotations from the last operation.
+
+## Module 14 — Batch Object Scale
+- Select a target Object ID.
+- Cycle through uniform scale multipliers of 1.25x, 0.75x, and 1.5x.
+- Preview captures matching objects; Apply Scale multiplies both scale axes by the chosen factor.
+- Undo restores each object's previous X/Y scale.
+
+## Module 15 — Object Position Mirror
+- Select a target Object ID and choose a mirror axis.
+- Preview captures all matching objects.
+- Mirror reflects their positions around the average center line of the matched objects.
+- The horizontal-axis option mirrors left/right around a vertical line; the vertical option mirrors up/down around a horizontal line.
+- Undo restores previous positions. This changes positions only; it does not flip sprite artwork or rotate objects.
+
+All three tools operate on every object with the chosen Object ID, not on the editor's current selection. Preview before applying and test on a duplicate level. Changes are in the current editor session until the level is saved in Geometry Dash.

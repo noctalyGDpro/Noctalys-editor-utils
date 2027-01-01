@@ -17,5 +17,8 @@ private:
     void onObjectSearchReplace(cocos2d::CCObject* sender);
     void onBatchTransform(cocos2d::CCObject* sender);
     void onLevelAudit(cocos2d::CCObject* sender);
+    void onBatchRotate(cocos2d::CCObject* sender);
+    void onBatchScale(cocos2d::CCObject* sender);
+    void onObjectMirror(cocos2d::CCObject* sender);
     void onHelp(cocos2d::CCObject* sender);
 };
