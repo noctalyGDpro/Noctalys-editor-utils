@@ -12,6 +12,9 @@ protected:
     bool init();
 
 private:
+    class MenuHandler;
+    MenuHandler* m_menuHandler = nullptr;
+
     struct GroupRemoval {
         GameObject* object = nullptr;
         int groupID = 0;

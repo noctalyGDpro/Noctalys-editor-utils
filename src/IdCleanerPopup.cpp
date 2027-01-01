@@ -13,6 +13,39 @@
 
 using namespace geode::prelude;
 
+class IdCleanerPopup::MenuHandler final : public CCNode {
+public:
+    static MenuHandler* create(IdCleanerPopup* owner) {
+        auto* ret = new MenuHandler();
+        if (ret && ret->init()) {
+            ret->m_owner = owner;
+            ret->autorelease();
+            return ret;
+        }
+        CC_SAFE_DELETE(ret);
+        return nullptr;
+    }
+
+    void onClean(CCObject* sender) {
+        if (m_owner) {
+            m_owner->onCleanSelected(sender);
+        }
+    }
+
+    void onUndoClick(CCObject* sender) {
+        if (m_owner) {
+            m_owner->onUndo(sender);
+        }
+    }
+
+private:
+    bool init() override {
+        return CCNode::init();
+    }
+
+    IdCleanerPopup* m_owner = nullptr;
+};
+
 IdCleanerPopup* IdCleanerPopup::create() {
     auto* popup = new IdCleanerPopup();
     if (popup && popup->init()) {
@@ -30,10 +63,24 @@ bool IdCleanerPopup::init() {
 
     this->setTitle("Dead-ID & Orphan Cleaner");
 
+    // Geode's Popup custom content belongs in m_mainLayer.
+    // The separate handler is a CCNode/CCObject callback target.
+    m_menuHandler = MenuHandler::create(this);
+    if (!m_menuHandler) {
+        return false;
+    }
+    m_mainLayer->addChild(m_menuHandler);
+
     auto* scrollContent = CCLayer::create();
+    if (!scrollContent) {
+        return false;
+    }
     scrollContent->setContentSize({ 338.f, 150.f });
 
     m_reportLabel = CCLabelBMFont::create("Scanning editor objects...", "chatFont.fnt");
+    if (!m_reportLabel) {
+        return false;
+    }
     m_reportLabel->setAnchorPoint({ 0.f, 1.f });
     m_reportLabel->setAlignment(kCCTextAlignmentLeft);
     m_reportLabel->setWidth(326.f);
@@ -47,24 +94,47 @@ bool IdCleanerPopup::init() {
     }
     scroll->setDirection(extension::kCCScrollViewDirectionVertical);
     scroll->setPosition({ 24.f, 76.f });
-    this->addChild(scroll);
+    m_mainLayer->addChild(scroll);
 
-    auto* actionMenu = CCMenu::create();
-    auto* cleanButton = CCMenuItemSpriteExtra::create(
-        ButtonSprite::create("Clean Selected", 120.f, true, "bigFont.fnt", "GJ_button_01.png", 36.f, 0.65f),
-        this,
-        menu_selector(IdCleanerPopup::onCleanSelected)
+    auto* cleanSprite = ButtonSprite::create(
+        "Clean Selected", 120.f, true, "bigFont.fnt",
+        "GJ_button_01.png", 36.f, 0.65f
     );
+    auto* undoSprite = ButtonSprite::create(
+        "Undo", 75.f, true, "bigFont.fnt",
+        "GJ_button_05.png", 36.f, 0.65f
+    );
+    if (!cleanSprite || !undoSprite) {
+        return false;
+    }
+
+    auto* cleanButton = CCMenuItemSpriteExtra::create(
+        cleanSprite,
+        nullptr,
+        m_menuHandler,
+        menu_selector(IdCleanerPopup::MenuHandler::onClean)
+    );
+    if (!cleanButton) {
+        return false;
+    }
     cleanButton->setID("clean-selected-button");
 
     m_undoButton = CCMenuItemSpriteExtra::create(
-        ButtonSprite::create("Undo", 75.f, true, "bigFont.fnt", "GJ_button_05.png", 36.f, 0.65f),
-        this,
-        menu_selector(IdCleanerPopup::onUndo)
+        undoSprite,
+        nullptr,
+        m_menuHandler,
+        menu_selector(IdCleanerPopup::MenuHandler::onUndoClick)
     );
+    if (!m_undoButton) {
+        return false;
+    }
     m_undoButton->setID("undo-clean-button");
     m_undoButton->setEnabled(false);
 
+    auto* actionMenu = CCMenu::create();
+    if (!actionMenu) {
+        return false;
+    }
     actionMenu->addChild(cleanButton);
     actionMenu->addChild(m_undoButton);
     actionMenu->setContentSize({ 250.f, 42.f });
@@ -77,7 +147,7 @@ bool IdCleanerPopup::init() {
     );
     actionMenu->updateLayout();
     actionMenu->setPosition({ 195.f, 42.f });
-    this->addChild(actionMenu);
+    m_mainLayer->addChild(actionMenu);
 
     scanLevel();
     refreshReportText();
@@ -101,7 +171,6 @@ void IdCleanerPopup::scanLevel() {
     std::unordered_set<GameObject*> visited;
     std::vector<EffectGameObject*> triggers;
 
-    // CCArrayExt provides typed iteration and avoids raw index casts.
     for (auto* object : CCArrayExt<GameObject*>(editor->m_objects)) {
         if (!object || !visited.insert(object).second) {
             continue;
@@ -109,10 +178,9 @@ void IdCleanerPopup::scanLevel() {
 
         ++m_report.scannedObjectCount;
 
-        // TODO(VERIFY-BINDINGS): confirm GameObject::m_groupCount visibility/type
-        // in the exact Geode v6.2.1 bindings package for BOTH win and android.
-        // The 2.2091 game layout exposes m_groupCount and GameObject::getGroupID(index).
-        auto const groupCount = static_cast<int>(object->m_groupCount);
+        // TODO(VERIFY-BINDINGS): verify m_groupCount and getGroupID(index)
+        // against the generated v6.2.1 GD 2.2091 bindings for both targets.
+        int const groupCount = static_cast<int>(object->m_groupCount);
         for (int i = 0; i < groupCount; ++i) {
             int const groupID = object->getGroupID(i);
             if (isValidGroupID(groupID)) {
@@ -122,12 +190,13 @@ void IdCleanerPopup::scanLevel() {
 
         if (auto* trigger = typeinfo_cast<EffectGameObject*>(object)) {
             ++m_report.scannedTriggerCount;
-
-            // These fields are present in the 2.2091 EffectGameObject layout.
             triggers.push_back(trigger);
 
+            // TODO(VERIFY-BINDINGS): verify these trigger fields against both
+            // generated platform binding sets before enabling destructive cleanup.
             int const targetID = trigger->m_targetGroupID;
             int const centerID = trigger->m_centerGroupID;
+
             if (isValidGroupID(targetID)) {
                 ++triggerTargets[targetID];
             }
@@ -135,12 +204,10 @@ void IdCleanerPopup::scanLevel() {
                 ++triggerTargets[centerID];
             }
 
-            if (trigger->m_isSpawnTriggered) {
-                if (!isValidGroupID(targetID)) {
-                    ++m_report.brokenSpawnTriggerCount;
-                    if (targetID == 0) {
-                        ++m_report.invalidSpawnTargetCount;
-                    }
+            if (trigger->m_isSpawnTriggered && !isValidGroupID(targetID)) {
+                ++m_report.brokenSpawnTriggerCount;
+                if (targetID == 0) {
+                    ++m_report.invalidSpawnTargetCount;
                 }
             }
         }
@@ -156,11 +223,13 @@ void IdCleanerPopup::scanLevel() {
         if (!trigger) {
             continue;
         }
+
         int const targetID = trigger->m_targetGroupID;
         int const centerID = trigger->m_centerGroupID;
         bool const orphanTarget =
             (isValidGroupID(targetID) && objectCounts[targetID] == 0) ||
             (isValidGroupID(centerID) && objectCounts[centerID] == 0);
+
         if (orphanTarget) {
             ++m_report.orphanTriggerCount;
         }
@@ -186,16 +255,18 @@ void IdCleanerPopup::refreshReportText() {
     out << "Unused IDs: ";
     if (m_report.unusedGroupIDs.empty()) {
         out << "none";
-    } else {
+    }
+    else {
         for (size_t i = 0; i < m_report.unusedGroupIDs.size(); ++i) {
-            if (i != 0) out << ", ";
+            if (i != 0) {
+                out << ", ";
+            }
             out << m_report.unusedGroupIDs[i];
         }
     }
 
     out << "\n\nSafe cleanup currently removes only unused group assignments.";
-    out << "\nOrphan/broken trigger deletion is withheld until the exact";
-    out << "\nLevelEditorLayer removal API is verified for both platforms.";
+    out << "\nOrphan/broken trigger deletion is disabled pending removal-API verification.";
 
     m_reportLabel->setString(out.str().c_str());
 }
@@ -210,15 +281,14 @@ void IdCleanerPopup::onCleanSelected(CCObject*) {
         return;
     }
 
-    // The confirmation dialog is modal and this popup remains behind it.
-    // Avoid constructing geode::Ref from a raw pointer (unsupported by Geode v6).
+    // Modal confirmation; the owning popup remains alive behind the dialog.
     auto* self = this;
 
     std::ostringstream message;
     message << "Remove " << m_report.unusedGroupIDs.size()
             << " unused group ID assignment(s)?\n\n"
             << "An in-memory undo snapshot will be created first.\n"
-            << "Orphan and broken trigger objects will not be deleted in this build.";
+            << "Orphan and broken trigger objects will not be deleted.";
 
     createQuickPopup(
         "Confirm cleanup",
@@ -236,11 +306,15 @@ void IdCleanerPopup::onCleanSelected(CCObject*) {
 void IdCleanerPopup::applySafeCleanup() {
     auto* editor = LevelEditorLayer::get();
     if (!editor || !editor->m_objects) {
-        FLAlertLayer::create("Cleanup failed", "The editor is no longer available.", "OK")->show();
+        FLAlertLayer::create(
+            "Cleanup failed",
+            "The editor is no longer available.",
+            "OK"
+        )->show();
         return;
     }
 
-    // Build the complete undo snapshot before the first mutation.
+    // Snapshot every assignment before changing the first object.
     m_lastUndo.clear();
     std::unordered_set<int> unused(
         m_report.unusedGroupIDs.begin(),
@@ -252,9 +326,7 @@ void IdCleanerPopup::applySafeCleanup() {
             continue;
         }
 
-        // TODO(VERIFY-BINDINGS): confirm m_groupCount type/visibility in v6.2.1
-        // headers for both targets. getGroupID(index) is used instead of
-        // accessing the backing m_groups storage directly.
+        // TODO(VERIFY-BINDINGS): verify m_groupCount and getGroupID(index).
         int const groupCount = static_cast<int>(object->m_groupCount);
         for (int i = 0; i < groupCount; ++i) {
             int const groupID = object->getGroupID(i);
@@ -264,12 +336,12 @@ void IdCleanerPopup::applySafeCleanup() {
         }
     }
 
-    m_hasUndo = true;
+    m_hasUndo = !m_lastUndo.empty();
     if (m_undoButton) {
-        m_undoButton->setEnabled(true);
+        m_undoButton->setEnabled(m_hasUndo);
     }
 
-    // Apply only the operation with a verified public GameObject API.
+    // Only remove group assignments. Trigger deletion is intentionally disabled.
     for (auto const& entry : m_lastUndo) {
         if (entry.object) {
             entry.object->removeFromGroup(entry.groupID);
@@ -281,7 +353,7 @@ void IdCleanerPopup::applySafeCleanup() {
 
     FLAlertLayer::create(
         "Cleanup complete",
-        "Unused group assignments were removed. The previous assignments are available through Undo.",
+        "Unused group assignments were removed. Use Undo to restore them.",
         "OK"
     )->show();
 }
@@ -302,6 +374,7 @@ bool IdCleanerPopup::restoreLastCleanup() {
     if (m_undoButton) {
         m_undoButton->setEnabled(false);
     }
+
     scanLevel();
     refreshReportText();
     return true;
@@ -309,9 +382,17 @@ bool IdCleanerPopup::restoreLastCleanup() {
 
 void IdCleanerPopup::onUndo(CCObject*) {
     if (!restoreLastCleanup()) {
-        FLAlertLayer::create("Nothing to undo", "There is no cleanup operation to undo.", "OK")->show();
+        FLAlertLayer::create(
+            "Nothing to undo",
+            "There is no cleanup operation to undo.",
+            "OK"
+        )->show();
         return;
     }
 
-    FLAlertLayer::create("Undo complete", "The removed group assignments were restored.", "OK")->show();
+    FLAlertLayer::create(
+        "Undo complete",
+        "The removed group assignments were restored.",
+        "OK"
+    )->show();
 }
