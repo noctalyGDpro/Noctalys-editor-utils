@@ -1,0 +1,59 @@
+# Noctaly's Editor Utils — repaired CI baseline
+
+## Targets
+- Geometry Dash 2.2091 (Windows x64 and Android arm64)
+- Geode SDK 6.2.1
+- C++23
+
+## Important layout note
+The source files are intentionally flat under `src/` to match the repository layout shown in the supplied GitHub Actions logs. Includes are correspondingly local (`"EditorUtilsMenu.hpp"`, `"IdCleanerPopup.hpp"`). CMake recursively discovers all `src/*.cpp`.
+
+## CI
+`.github/workflows/build.yml` uses `geode-sdk/build-geode-mod@main` with `Win64` and `Android64`, then combines the platform artifacts.
+
+## Current implementation scope
+- Editor pause menu launcher.
+- Editor Utils popup.
+- Id Cleaner scan/report and safe unused-group assignment cleanup with in-memory undo.
+- Other feature modules remain isolated stubs until their individual implementations are added and tested.
+
+## Safety / binding notes
+- Cleaner does not delete trigger objects. It reports orphan/broken trigger cases only.
+- Object pointers in the undo snapshot are valid only while the same editor session remains alive. The popup is owned by the editor workflow; close/reopen the editor to discard undo state.
+- Review generated Geode v6.2.1 bindings for all GD member access when changing target bindings.
+
+
+## Module 5 — Smart Batch / Detail Optimizer
+
+- Scans `LevelEditorLayer::m_objects` with `CCArrayExt<GameObject*>`.
+- Flags possible duplicate groups using object ID, position, rotation, scale, and content size.
+- Displays an estimated High Detail / Low Detail count difference.
+- Allows selecting all detected duplicate groups or clearing the selection.
+- Can mark the extra object copies in selected groups as High Detail.
+- Captures the prior High Detail flags in memory before changing any object and provides an Undo action.
+- Does not delete objects. Exact transform matches are suggestions and may be intentional overlaps.
+
+`GameObject::m_objectID` and `GameObject::m_isHighDetail` are used with explicit `TODO(VERIFY-BINDINGS)` notes to cross-check the generated Geode v6.2.1 GD 2.2091 headers for both platforms. This environment does not contain the Geode SDK, so this phase is source-prepared but not locally compiled.
+
+
+## Module 6 — Beat-Snap & Drop Marker Generator
+
+- Adds a Beat Markers entry to the Editor Utils popup.
+- Provides BPM, millisecond offset, and transient interval controls.
+- Draws temporary color-coded vertical guide lines over the editor.
+- Does not create or modify gameplay objects or saved level data.
+- The editor-units-per-second conversion is an approximate configurable constant and should be calibrated against the current editor/game speed before treating marker placement as exact audio synchronization.
+- This source has not yet been compiled against the user's local Geode SDK build; validate both Windows x64 and Android arm64 in CI.
+
+
+## Module 7 — NONG & Mashup Sync Calibrator
+
+- Adds millisecond offset preview with ±10 ms and ±100 ms controls.
+- Includes session-only save, restore, reset, and a four-step preview checkpoint selector.
+- This is a calibration UI preview only; it does not alter song playback, NONG files, or saved level data.
+
+## Pink launcher and help
+
+- The editor pause layer now uses a pink gear icon asset as the Editor Utils launcher, with a built-in fallback icon if the asset cannot be loaded.
+- The Editor Utils popup includes a `?` help button describing each available feature.
+- Validate both Windows x64 and Android arm64 using the repository GitHub Actions workflow; this source has not been compiled in this environment.
