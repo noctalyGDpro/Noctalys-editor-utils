@@ -6,7 +6,7 @@
     },
     "id": "noctaly.editor_utils",
     "name": "Noctaly's Editor Utils",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "developer": "Noctaly",
     "description": "A collection of quality-of-life tools for the Geometry Dash level editor.",
     "tags": [
@@ -14,5 +14,10 @@
         "utility",
         "enhancement",
         "performance"
-    ]
+    ],
+    "resources": {
+        "sprites": [
+            "resources/noctaly-editor-utils-icon.png"
+        ]
+    }
 }
