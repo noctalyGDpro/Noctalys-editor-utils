@@ -67,3 +67,13 @@ The source files are intentionally flat under `src/` to match the repository lay
 - The tool changes object positions in the active editor session; save the level in Geometry Dash if you want to keep the changes.
 - The list currently shows up to 60 objects at once. Align/distribute uses object center positions, not sprite edges.
 - Validate Windows x64 and Android arm64 in GitHub Actions before relying on the build.
+
+
+## Module 9 — Smart Object Grouping
+- Select at least two objects and choose Make Group.
+- Select Group marks the active group's members in the object list.
+- Ungroup removes the active group without deleting its objects.
+- Left, Right, Up, and Down move every object in the active group together by one editor unit.
+- Group membership is stored in memory for the current editor session only; it is not written into the level file and does not persist across game restarts.
+- Object list currently displays up to 45 objects. Group names are automatically assigned.
+- This module does not clone objects; duplicate-group support is not included because safe object cloning requires verified Geode bindings.
