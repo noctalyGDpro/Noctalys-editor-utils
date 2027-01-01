@@ -77,3 +77,11 @@ The source files are intentionally flat under `src/` to match the repository lay
 - Group membership is stored in memory for the current editor session only; it is not written into the level file and does not persist across game restarts.
 - Object list currently displays up to 45 objects. Group names are automatically assigned.
 - This module does not clone objects; duplicate-group support is not included because safe object cloning requires verified Geode bindings.
+
+
+## Module 10 — Object ID Search & Replace
+- Increase/decrease the object ID to find and the replacement object ID.
+- Preview scans the current editor and reports the number of matching objects without changing them.
+- Apply changes the matching objects' object IDs; Undo restores the previous IDs from the latest operation.
+- This version searches object IDs only. Group-ID and color-channel search, visual highlighting, and multi-result selection are not implemented.
+- Save the level in Geometry Dash to keep applied changes. Test in a copy of the level first.

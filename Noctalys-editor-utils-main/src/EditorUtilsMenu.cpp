@@ -6,6 +6,7 @@
 #include "SyncCalibratorPopup.hpp"
 #include "SmartAlignmentPopup.hpp"
 #include "SmartGroupingPopup.hpp"
+#include "ObjectSearchReplacePopup.hpp"
 
 using namespace geode::prelude;
 
@@ -42,7 +43,8 @@ bool EditorUtilsMenu::init() {
         !add("Beat Markers", menu_selector(EditorUtilsMenu::onBeatMarkers)) ||
         !add("Sync Calibrator", menu_selector(EditorUtilsMenu::onSyncCalibrator)) ||
         !add("Smart Alignment", menu_selector(EditorUtilsMenu::onSmartAlignment)) ||
-        !add("Smart Grouping", menu_selector(EditorUtilsMenu::onSmartGrouping))) return false;
+        !add("Smart Grouping", menu_selector(EditorUtilsMenu::onSmartGrouping)) ||
+        !add("ID Search/Replace", menu_selector(EditorUtilsMenu::onObjectSearchReplace))) return false;
 
     menu->setContentSize({190.f, 238.f});
     menu->setLayout(AxisLayout::create(Axis::Column)->setGap(7.f)->setAutoScale(true)
@@ -74,6 +76,7 @@ void EditorUtilsMenu::onBeatMarkers(CCObject*) { BeatMarkerTool::create()->show(
 void EditorUtilsMenu::onSyncCalibrator(CCObject*) { SyncCalibratorPopup::create()->show(); }
 void EditorUtilsMenu::onSmartAlignment(CCObject*) { SmartAlignmentPopup::create()->show(); }
 void EditorUtilsMenu::onSmartGrouping(CCObject*) { SmartGroupingPopup::create()->show(); }
+void EditorUtilsMenu::onObjectSearchReplace(CCObject*) { ObjectSearchReplacePopup::create()->show(); }
 void EditorUtilsMenu::onHelp(CCObject*) {
     FLAlertLayer::create(
         "Editor Utils Guide",
@@ -84,6 +87,7 @@ void EditorUtilsMenu::onHelp(CCObject*) {
         "<cy>Sync Calibrator</c>: adjusts a preview offset in milliseconds, with small/large nudges and session save/restore. It does not change actual song playback.\n\n"
         "<cy>Smart Alignment</c>: select objects, align their center positions, distribute spacing, and undo the last change.\n\n"
         "<cy>Smart Grouping</c>: create temporary groups from selected objects, select or ungroup the active group, and nudge its objects together. Groups last for the current editor session.\n\n"
+        "<cy>ID Search/Replace</c>: preview objects with a chosen object ID, replace matching IDs, and undo the latest replacement. Group and color IDs are not changed.\n\n"
         "Tap a feature button to open it. Close a tool to return to this menu.",
         "Got it"
     )->show();

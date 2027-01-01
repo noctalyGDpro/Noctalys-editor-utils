@@ -14,5 +14,6 @@ private:
     void onSyncCalibrator(cocos2d::CCObject* sender);
     void onSmartAlignment(cocos2d::CCObject* sender);
     void onSmartGrouping(cocos2d::CCObject* sender);
+    void onObjectSearchReplace(cocos2d::CCObject* sender);
     void onHelp(cocos2d::CCObject* sender);
 };
