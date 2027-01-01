@@ -1,4 +1,5 @@
 #include "IdCleanerPopup.hpp"
+#include <Geode/ui/Popup.hpp>
 
 #include <Geode/binding/EffectGameObject.hpp>
 #include <Geode/binding/GameObject.hpp>
@@ -57,7 +58,7 @@ IdCleanerPopup* IdCleanerPopup::create() {
 }
 
 bool IdCleanerPopup::init() {
-    if (!Popup::init(390.f, 285.f)) {
+    if (!geode::Popup::init(390.f, 285.f)) {
         return false;
     }
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Geode/Geode.hpp>
+#include <Geode/ui/Popup.hpp>
 #include <Geode/binding/GameObject.hpp>
 #include <vector>
 
@@ -32,7 +33,7 @@ private:
     ScanReport m_report;
     std::vector<GroupRemoval> m_lastUndo;
     cocos2d::CCLabelBMFont* m_reportLabel = nullptr;
-    cocos2d::CCMenuItemSpriteExtra* m_undoButton = nullptr;
+    CCMenuItemSpriteExtra* m_undoButton = nullptr;
     bool m_hasUndo = false;
 
     void scanLevel();
