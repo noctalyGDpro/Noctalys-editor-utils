@@ -1,0 +1,18 @@
+{
+    "geode": "v6.2.1",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091"
+    },
+    "id": "noctaly.editor_utils",
+    "name": "Noctaly's Editor Utils",
+    "version": "1.0.1",
+    "developer": "Noctaly",
+    "description": "A collection of quality-of-life tools for the Geometry Dash level editor.",
+    "tags": [
+        "editor",
+        "utility",
+        "enhancement",
+        "performance"
+    ]
+}
