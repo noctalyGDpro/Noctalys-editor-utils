@@ -64,7 +64,7 @@ bool IdCleanerPopup::init() {
     }
 
     this->setTitle("Dead-ID & Orphan Cleaner");
-    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 390.f, 285.f, "Dead-ID & Orphan Cleaner", "Scan for unused group IDs and suspicious or broken trigger references. Review the report before using Clean Selected. The safe cleanup can be undone; it does not delete trigger objects.")) return false;
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 390.f, 285.f, "Dead-ID & Orphan Cleaner", "Scans the whole level for unused group IDs and suspicious or broken trigger references. Read the report first. Clean Selected applies the safe cleanup candidates selected in this tool; it does not delete trigger objects. Undo reverses the last cleanup. Check the result before saving the level.")) return false;
 
     // Geode's Popup custom content belongs in m_mainLayer.
     // The separate handler is a CCNode/CCObject callback target.

@@ -1,4 +1,5 @@
 #include "ObjectMirrorPopup.hpp"
+#include "SelectedObjects.hpp"
 #include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
@@ -23,7 +24,7 @@ ObjectMirrorPopup* ObjectMirrorPopup::create() {
 bool ObjectMirrorPopup::init() {
     if (!Popup::init(350.f, 270.f)) return false;
     setTitle("Object Position Mirror");
-    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 350.f, 270.f, "Object Position Mirror", "Choose a target Object ID and mirror axis. Preview the matches, then Mirror to reflect their positions around the average center line. Undo restores positions. Sprite artwork is not flipped.")) return false;
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 350.f, 270.f, "Object Position Mirror", "Select at least two objects on the level first. This tool mirrors only the current selection around its average center line. Choose the axis, press Preview, then Mirror. Undo restores positions. Sprite artwork and object rotation are not flipped.")) return false;
     m_info = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_info) return false;
     m_info->setPosition({175.f, 208.f});
@@ -41,8 +42,7 @@ bool ObjectMirrorPopup::init() {
         menu->addChild(button);
         return true;
     };
-    if (!add("ID -", 75.f, 150.f, menu_selector(ObjectMirrorPopup::onIDDown)) ||
-        !add("ID +", 275.f, 150.f, menu_selector(ObjectMirrorPopup::onIDUp)) ||
+    if (
         !add("Axis", 175.f, 150.f, menu_selector(ObjectMirrorPopup::onToggleAxis)) ||
         !add("Preview", 90.f, 95.f, menu_selector(ObjectMirrorPopup::onPreview), 108.f) ||
         !add("Mirror", 255.f, 95.f, menu_selector(ObjectMirrorPopup::onApply), 128.f) ||
@@ -55,38 +55,32 @@ bool ObjectMirrorPopup::init() {
 
 void ObjectMirrorPopup::scan() {
     m_targets.clear();
-    auto* editor = LevelEditorLayer::get();
-    if (!editor || !editor->m_objects) return;
-    for (auto* object : CCArrayExt<GameObject*>(editor->m_objects)) {
-        if (object && object->m_objectID == m_objectID) m_targets.push_back(object);
-    }
+    m_targets = noctaly::selection::getSelectedObjects();
     m_previewReady = true;
 }
 
 void ObjectMirrorPopup::refresh() {
     if (!m_info) return;
     std::ostringstream out;
-    out << "Target Object ID: " << m_objectID
+    out << "Currently selected: " << noctaly::selection::getSelectedObjects().size() << " objects"
         << "\nMirror axis: " << (m_horizontal ? "Vertical line (left/right)" : "Horizontal line (up/down)")
-        << "\nPreview matches: " << m_targets.size()
-        << "\nMirrors positions around the matching objects' center.";
+        << "\nPreviewed selection: " << m_targets.size()
+        << "\nMirrors positions around the selected objects' center.";
     m_info->setString(out.str().c_str());
 }
 
-void ObjectMirrorPopup::onIDDown(CCObject*) { m_objectID = std::max(1, m_objectID - 1); m_previewReady = false; m_targets.clear(); refresh(); }
-void ObjectMirrorPopup::onIDUp(CCObject*) { m_objectID = std::min(99999, m_objectID + 1); m_previewReady = false; m_targets.clear(); refresh(); }
 void ObjectMirrorPopup::onToggleAxis(CCObject*) { m_horizontal = !m_horizontal; m_previewReady = false; m_targets.clear(); refresh(); }
 void ObjectMirrorPopup::onPreview(CCObject*) {
     scan(); refresh();
-    FLAlertLayer::create("Mirror Preview", ("Found " + std::to_string(m_targets.size()) + " matching objects. Nothing changed yet.").c_str(), "OK")->show();
+    FLAlertLayer::create("Mirror Preview", ("Captured " + std::to_string(m_targets.size()) + " selected objects. Nothing changed yet.").c_str(), "OK")->show();
 }
 void ObjectMirrorPopup::onApply(CCObject*) {
     if (!m_previewReady) {
-        FLAlertLayer::create("Preview Required", "Preview the matching objects before mirroring.", "OK")->show();
+        FLAlertLayer::create("Preview Required", "Preview the selected objects before mirroring.", "OK")->show();
         return;
     }
     if (m_targets.size() < 2) {
-        FLAlertLayer::create("Object Mirror", "At least two matching objects are needed.", "OK")->show();
+        FLAlertLayer::create("Object Mirror", "At least two selected objects are needed.", "OK")->show();
         return;
     }
     float center = 0.f;

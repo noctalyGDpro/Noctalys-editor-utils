@@ -1,4 +1,5 @@
 #include "ObjectSearchReplacePopup.hpp"
+#include "SelectedObjects.hpp"
 #include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
@@ -20,8 +21,8 @@ ObjectSearchReplacePopup* ObjectSearchReplacePopup::create() {
 bool ObjectSearchReplacePopup::init() {
     if(!Popup::init(370.f,290.f))return false;
     setTitle("Object ID Search & Replace");
-    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 370.f, 290.f, "Object ID Search & Replace", "Choose a search Object ID and a replacement Object ID. Preview counts matching objects before Apply changes their IDs. Undo restores the previous IDs. Save the level to keep changes.")) return false;
-    m_report=CCLabelBMFont::create("Choose IDs, then preview matches.","chatFont.fnt");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 370.f, 290.f, "Object ID Search & Replace", "Select the objects you want to change on the level first. This tool will change the Object ID of only those selected objects. Choose the new Object ID, press Preview to confirm the selection count, then Apply. Undo restores the previous IDs. Save the level to keep the changes.")) return false;
+    m_report=CCLabelBMFont::create("Select objects in the editor, choose a new Object ID, then preview.","chatFont.fnt");
     if(!m_report)return false;
     m_report->setAlignment(kCCTextAlignmentCenter);
     m_report->setWidth(320.f);m_report->setScale(.58f);
@@ -30,10 +31,8 @@ bool ObjectSearchReplacePopup::init() {
     auto add=[&](char const* t,float x,float y,SEL_MenuHandler cb,float w=92.f){
         auto* b=srButton(t,this,cb,w);if(!b)return false;b->setPosition({x,y});menu->addChild(b);return true;
     };
-    if(!add("Search -",80,160,menu_selector(ObjectSearchReplacePopup::onSearchDown))||
-       !add("Search +",290,160,menu_selector(ObjectSearchReplacePopup::onSearchUp))||
-       !add("Replace -",80,112,menu_selector(ObjectSearchReplacePopup::onReplaceDown))||
-       !add("Replace +",290,112,menu_selector(ObjectSearchReplacePopup::onReplaceUp))||
+    if(!add("New ID -",80,160,menu_selector(ObjectSearchReplacePopup::onReplaceDown))||
+       !add("New ID +",290,160,menu_selector(ObjectSearchReplacePopup::onReplaceUp))||
        !add("Preview",80,55,menu_selector(ObjectSearchReplacePopup::onPreview),100)||
        !add("Apply",185,55,menu_selector(ObjectSearchReplacePopup::onApply),100)||
        !add("Undo",290,55,menu_selector(ObjectSearchReplacePopup::onUndo),90))return false;
@@ -42,31 +41,29 @@ bool ObjectSearchReplacePopup::init() {
 void ObjectSearchReplacePopup::refresh(){
     if(!m_report)return;
     std::ostringstream s;
-    s<<"Find Object ID: "<<m_searchID<<"\nReplace with: "<<m_replaceID
-     <<"\nMatches: "<<m_matches.size()
-     <<"\n"<<(m_previewed?"Preview ready. Apply to change matching IDs.":"Press Preview to scan the current level.")
-     <<"\nOnly object IDs are changed; group/color IDs are untouched.";
+    s<<"New Object ID: "<<m_replaceID
+     <<"\nSelected objects: "<<noctaly::selection::getSelectedObjects().size()
+     <<"\nPreview count: "<<m_matches.size()
+     <<"\n"<<(m_previewed?"Preview ready. Apply changes the selected objects’ Object ID.":"Press Preview to capture the selected objects.")
+     <<"\nOnly selected objects are changed. Group and color IDs stay the same.";
     m_report->setString(s.str().c_str());
 }
 void ObjectSearchReplacePopup::scan(){
-    m_matches.clear();auto* editor=LevelEditorLayer::get();
-    if(!editor||!editor->m_objects)return;
-    for(auto* obj:CCArrayExt<GameObject*>(editor->m_objects))
-        if(obj&&obj->m_objectID==m_searchID)m_matches.push_back({obj,obj->m_objectID});
+    m_matches.clear();
+    for(auto* obj:noctaly::selection::getSelectedObjects())
+        if(obj)m_matches.push_back({obj,obj->m_objectID});
     m_previewed=true;
 }
-void ObjectSearchReplacePopup::onSearchDown(CCObject*){m_searchID=std::max(1,m_searchID-1);m_previewed=false;m_matches.clear();refresh();}
-void ObjectSearchReplacePopup::onSearchUp(CCObject*){m_searchID=std::min(99999,m_searchID+1);m_previewed=false;m_matches.clear();refresh();}
 void ObjectSearchReplacePopup::onReplaceDown(CCObject*){m_replaceID=std::max(1,m_replaceID-1);refresh();}
 void ObjectSearchReplacePopup::onReplaceUp(CCObject*){m_replaceID=std::min(99999,m_replaceID+1);refresh();}
-void ObjectSearchReplacePopup::onPreview(CCObject*){scan();refresh();FLAlertLayer::create("Search Preview",("Found "+std::to_string(m_matches.size())+" matching objects. No changes made.").c_str(),"OK")->show();}
+void ObjectSearchReplacePopup::onPreview(CCObject*){scan();refresh();FLAlertLayer::create("Selection Preview",("Selected "+std::to_string(m_matches.size())+" objects ready. No changes made.").c_str(),"OK")->show();}
 void ObjectSearchReplacePopup::onApply(CCObject*){
     if(!m_previewed)scan();
-    if(m_matches.empty()){refresh();FLAlertLayer::create("Replace","No matching objects found.","OK")->show();return;}
+    if(m_matches.empty()){refresh();FLAlertLayer::create("Replace","No selected objects found. Select objects in the editor, then Preview again.","OK")->show();return;}
     m_undo=m_matches;
     for(auto const& match:m_matches)if(match.object)match.object->m_objectID=m_replaceID;
     size_t count=m_matches.size();m_matches.clear();m_previewed=false;refresh();
-    FLAlertLayer::create("Replace Complete",("Updated "+std::to_string(count)+" object IDs. Use Undo to restore them. Save the level to keep changes.").c_str(),"OK")->show();
+    FLAlertLayer::create("Replace Complete",("Changed the Object ID on "+std::to_string(count)+" selected objects. Use Undo to restore them, then save the level to keep changes.").c_str(),"OK")->show();
 }
 void ObjectSearchReplacePopup::onUndo(CCObject*){
     if(m_undo.empty()){FLAlertLayer::create("Undo","No replacement to undo.","OK")->show();return;}

@@ -24,7 +24,7 @@ SmartAlignmentPopup* SmartAlignmentPopup::create() {
 bool SmartAlignmentPopup::init() {
     if (!Popup::init(430.f, 315.f)) return false;
     setTitle("Smart Object Alignment");
-    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 430.f, 315.f, "Smart Object Alignment", "Select objects in the list, then use Left, Right, Top, Bottom, or Center to align their center positions. Spread X/Y distributes three or more selected objects. Undo restores the last position change.")) return false;
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 430.f, 315.f, "Smart Object Alignment", "This tool has its own scrollable object list. Tap rows to choose which objects to edit; Select All chooses every listed object and Clear deselects them. Left/Right/Top/Bottom/Center align the chosen objects by their center positions. Spread X or Spread Y spaces at least three chosen objects evenly. Undo restores the last alignment or distribution.")) return false;
     scan();
 
     m_status = CCLabelBMFont::create("", "chatFont.fnt");

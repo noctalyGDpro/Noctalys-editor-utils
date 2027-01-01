@@ -147,7 +147,7 @@ bool BeatMarkerTool::init() {
     }
 
     this->setTitle("Beat-Snap & Drop Markers");
-    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 360.f, 270.f, "Beat-Snap & Drop Markers", "Set the song BPM, offset, and transient interval, then choose Generate to draw temporary timing guides. Clear removes the guides. These markers are visual helpers and do not edit level objects.")) return false;
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 360.f, 270.f, "Beat-Snap & Drop Markers", "Set BPM to the song tempo. Offset moves the guide pattern earlier or later; Transient sets the spacing for green guide lines. Generate draws temporary guides over the editor, and Clear removes them. Red marks every fourth beat, blue marks beats, and green marks transients. These are approximate visual guides only; they do not edit level objects or audio.")) return false;
 
     m_summary = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_summary) {

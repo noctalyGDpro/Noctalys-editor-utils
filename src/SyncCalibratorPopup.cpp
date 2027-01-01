@@ -27,7 +27,7 @@ SyncCalibratorPopup* SyncCalibratorPopup::create() {
 bool SyncCalibratorPopup::init() {
     if (!Popup::init(340.f, 270.f)) return false;
     setTitle("NONG & Mashup Sync Calibrator");
-    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 340.f, 270.f, "NONG & Mashup Sync Calibrator", "Use the small and large offset controls to adjust the preview value. Save, Restore, or Reset the session value, and step through checkpoints. This tool does not change actual song playback.")) return false;
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 340.f, 270.f, "NONG & Mashup Sync Calibrator", "This is a timing calculator, not an audio control. +10/+100 ms moves the preview later; -10/-100 ms moves it earlier. Save stores the value for this popup session, Restore returns to that saved value, Reset sets it to zero, and Next Checkpoint cycles through four reference steps. It does not change song playback or NONG files.")) return false;
 
     m_summary = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_summary) return false;

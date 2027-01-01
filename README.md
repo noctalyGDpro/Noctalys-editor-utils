@@ -1,4 +1,4 @@
-# Noctaly's Editor Utils — repaired CI baseline
+# Noctaly's Editor Utils — selection-based object tools and clearer help
 
 ## Targets
 - Geometry Dash 2.2091 (Windows x64 and Android arm64)
@@ -157,3 +157,10 @@ All three tools operate on every object with the chosen Object ID, not on the ed
 - Updated the mod version to 1.2.0.
 
 Build targets remain Geometry Dash 2.2091 for Windows x64 and Android arm64 with Geode SDK 6.2.1. This source has not been compiled locally; verify both targets in GitHub Actions.
+
+
+## Version 1.2.1 — Selection-based batch tools
+- Batch Nudge, Batch Rotation, Batch Scale, Object Mirror, and Object ID Replace now operate on the objects selected in the Geometry Dash editor instead of scanning the whole level for an Object ID.
+- These tools capture the selected-object set when Preview is pressed; changing settings requires a new preview.
+- Each tool's help text explains what selection is affected, what Preview does, what Apply changes, and what Undo restores.
+- Object ID Replace still asks for a replacement Object ID, but no longer asks for a search Object ID.

@@ -9,7 +9,6 @@ public:
 protected:
     bool init() override;
 private:
-    int m_objectID = 1;
     float m_factor = 1.25f;
     bool m_previewReady = false;
     std::vector<GameObject*> m_targets;
@@ -18,8 +17,6 @@ private:
     cocos2d::CCLabelBMFont* m_info = nullptr;
     void refresh();
     void scan();
-    void onIDDown(cocos2d::CCObject*);
-    void onIDUp(cocos2d::CCObject*);
     void onCycleFactor(cocos2d::CCObject*);
     void onPreview(cocos2d::CCObject*);
     void onApply(cocos2d::CCObject*);

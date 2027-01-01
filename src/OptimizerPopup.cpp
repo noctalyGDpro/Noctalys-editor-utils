@@ -85,7 +85,7 @@ bool OptimizerPopup::init() {
     }
 
     this->setTitle("Smart Batch / Detail Optimizer");
-    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 410.f, 285.f, "Smart Batch / Detail Optimizer", "Rescan the level to find possible exact-transform duplicates. Select candidate groups, preview the High Detail change, then mark selected extras as High Detail. Use Undo to restore the previous flags. Objects are not deleted.")) return false;
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 410.f, 285.f, "Smart Batch / Detail Optimizer", "Rescan checks the level for possible duplicate objects with matching IDs and transforms. These are suggestions, not proof: overlapping objects may be intentional. Review the candidate groups, select the extra copies, then Apply to mark them High Detail. Undo restores their previous High Detail flags. No objects are deleted.")) return false;
 
     scanLevel();
 

@@ -1,4 +1,5 @@
 #include "BatchRotatePopup.hpp"
+#include "SelectedObjects.hpp"
 #include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
@@ -23,7 +24,7 @@ BatchRotatePopup* BatchRotatePopup::create() {
 bool BatchRotatePopup::init() {
     if (!Popup::init(350.f, 270.f)) return false;
     setTitle("Batch Object Rotation");
-    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 350.f, 270.f, "Batch Object Rotation", "Choose a target Object ID and rotation step. Preview the matching objects before Apply Rotation. Undo restores the previous rotations. The tool affects every matching object, not just the current selection.")) return false;
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 350.f, 270.f, "Batch Object Rotation", "Select the objects on the level first. This tool affects only that selection. Choose a rotation step, press Preview to capture the selected objects, then Apply Rotation. Undo restores their previous angles. No other objects are changed.")) return false;
     m_info = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_info) return false;
     m_info->setPosition({175.f, 208.f});
@@ -41,8 +42,7 @@ bool BatchRotatePopup::init() {
         menu->addChild(button);
         return true;
     };
-    if (!add("ID -", 75.f, 150.f, menu_selector(BatchRotatePopup::onIDDown)) ||
-        !add("ID +", 275.f, 150.f, menu_selector(BatchRotatePopup::onIDUp)) ||
+    if (
         !add("Angle", 175.f, 150.f, menu_selector(BatchRotatePopup::onCycleStep)) ||
         !add("Preview", 90.f, 95.f, menu_selector(BatchRotatePopup::onPreview), 108.f) ||
         !add("Apply Rotation", 255.f, 95.f, menu_selector(BatchRotatePopup::onApply), 128.f) ||
@@ -55,41 +55,35 @@ bool BatchRotatePopup::init() {
 
 void BatchRotatePopup::scan() {
     m_targets.clear();
-    auto* editor = LevelEditorLayer::get();
-    if (!editor || !editor->m_objects) return;
-    for (auto* object : CCArrayExt<GameObject*>(editor->m_objects)) {
-        if (object && object->m_objectID == m_objectID) m_targets.push_back(object);
-    }
+    m_targets = noctaly::selection::getSelectedObjects();
     m_previewReady = true;
 }
 
 void BatchRotatePopup::refresh() {
     if (!m_info) return;
     std::ostringstream out;
-    out << "Target Object ID: " << m_objectID
+    out << "Currently selected: " << noctaly::selection::getSelectedObjects().size() << " objects"
         << "\nRotation step: +" << m_step << " degrees"
-        << "\nPreview matches: " << m_targets.size()
-        << "\nPreview before applying. Undo restores previous rotations.";
+        << "\nPreviewed selection: " << m_targets.size()
+        << "\nSelect objects in the editor, then Preview. Undo restores previous rotations.";
     m_info->setString(out.str().c_str());
 }
 
-void BatchRotatePopup::onIDDown(CCObject*) { m_objectID = std::max(1, m_objectID - 1); m_previewReady = false; m_targets.clear(); refresh(); }
-void BatchRotatePopup::onIDUp(CCObject*) { m_objectID = std::min(99999, m_objectID + 1); m_previewReady = false; m_targets.clear(); refresh(); }
 void BatchRotatePopup::onCycleStep(CCObject*) {
     m_step = m_step == 15.f ? 30.f : (m_step == 30.f ? 45.f : 15.f);
     m_previewReady = false; m_targets.clear(); refresh();
 }
 void BatchRotatePopup::onPreview(CCObject*) {
     scan(); refresh();
-    FLAlertLayer::create("Rotation Preview", ("Found " + std::to_string(m_targets.size()) + " matching objects. Nothing changed yet.").c_str(), "OK")->show();
+    FLAlertLayer::create("Rotation Preview", ("Captured " + std::to_string(m_targets.size()) + " selected objects. Nothing changed yet.").c_str(), "OK")->show();
 }
 void BatchRotatePopup::onApply(CCObject*) {
     if (!m_previewReady) {
-        FLAlertLayer::create("Preview Required", "Preview the matching objects before applying rotation.", "OK")->show();
+        FLAlertLayer::create("Preview Required", "Preview the selected objects before applying rotation.", "OK")->show();
         return;
     }
     if (m_targets.empty()) {
-        FLAlertLayer::create("Batch Rotation", "No matching objects found.", "OK")->show();
+        FLAlertLayer::create("Batch Rotation", "No selected objects found.", "OK")->show();
         return;
     }
     m_undo.clear();

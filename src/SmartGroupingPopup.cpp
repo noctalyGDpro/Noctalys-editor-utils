@@ -24,7 +24,7 @@ SmartGroupingPopup* SmartGroupingPopup::create() {
 bool SmartGroupingPopup::init() {
     if (!Popup::init(390.f, 295.f)) return false;
     setTitle("Smart Object Grouping");
-    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 390.f, 295.f, "Smart Object Grouping", "Select at least two objects and choose Make Group. Select Group, Ungroup, or move the active group with the direction buttons. Groups are temporary for the current editor session.")) return false;
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 390.f, 295.f, "Smart Object Grouping", "Choose at least two objects in this tool’s list, then tap Make Group. Select Group highlights the active group. The direction buttons move all members together. Ungroup removes the temporary grouping but keeps every object. Groups exist only for this editor session and are not saved into the level.")) return false;
     m_groups = s_groups;
     scan();
 
