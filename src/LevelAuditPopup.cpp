@@ -1,4 +1,5 @@
 #include "LevelAuditPopup.hpp"
+#include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <map>
 #include <sstream>
@@ -7,6 +8,7 @@ using namespace geode::prelude;
 LevelAuditPopup* LevelAuditPopup::create(){auto*p=new LevelAuditPopup();if(p&&p->init()){p->autorelease();return p;}CC_SAFE_DELETE(p);return nullptr;}
 bool LevelAuditPopup::init(){
  if(!Popup::init(390.f,300.f))return false;setTitle("Level Object Audit");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 390.f, 300.f, "Level Object Audit", "This is a read-only report of total objects, unique Object IDs, High Detail counts, common IDs, and approximate position bounds. Press Rescan after making edits. It does not modify the level.")) return false;
  m_report=CCLabelBMFont::create("Scanning...","chatFont.fnt");if(!m_report)return false;
  m_report->setAnchorPoint({0,1});m_report->setAlignment(kCCTextAlignmentLeft);m_report->setWidth(340);m_report->setScale(.53f);m_report->setPosition({25,245});m_mainLayer->addChild(m_report);
  auto*m=CCMenu::create();if(!m)return false;auto*s=ButtonSprite::create("Rescan",90,true,"bigFont.fnt","GJ_button_05.png",28,.65f);

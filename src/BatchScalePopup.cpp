@@ -1,4 +1,5 @@
 #include "BatchScalePopup.hpp"
+#include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
 #include <sstream>
@@ -22,6 +23,7 @@ BatchScalePopup* BatchScalePopup::create() {
 bool BatchScalePopup::init() {
     if (!Popup::init(350.f, 270.f)) return false;
     setTitle("Batch Object Scale");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 350.f, 270.f, "Batch Object Scale", "Choose a target Object ID and cycle through the available scale multipliers. Preview before Apply Scale. Undo restores the previous X/Y scales. The tool affects every matching object.")) return false;
     m_info = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_info) return false;
     m_info->setPosition({175.f, 208.f});

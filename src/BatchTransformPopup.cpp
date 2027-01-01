@@ -1,4 +1,5 @@
 #include "BatchTransformPopup.hpp"
+#include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
 #include <sstream>
@@ -11,6 +12,7 @@ CCMenuItemSpriteExtra* btButton(char const* t,CCObject* o,SEL_MenuHandler cb,flo
 BatchTransformPopup* BatchTransformPopup::create(){auto*p=new BatchTransformPopup();if(p&&p->init()){p->autorelease();return p;}CC_SAFE_DELETE(p);return nullptr;}
 bool BatchTransformPopup::init(){
  if(!Popup::init(350.f,270.f))return false;setTitle("Batch Position Nudge");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 350.f, 270.f, "Batch Position Nudge", "Choose a target Object ID and movement step, then Preview. Use the direction buttons to move all matching objects. Undo restores their earlier positions. Test on a duplicate level first.")) return false;
  m_info=CCLabelBMFont::create("","chatFont.fnt");if(!m_info)return false;
  m_info->setPosition({175,207});m_info->setScale(.55f);m_info->setAlignment(kCCTextAlignmentCenter);m_mainLayer->addChild(m_info);
  auto*m=CCMenu::create();if(!m)return false;m->setPosition({0,0});

@@ -1,4 +1,5 @@
 #include "BatchRotatePopup.hpp"
+#include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
 #include <sstream>
@@ -22,6 +23,7 @@ BatchRotatePopup* BatchRotatePopup::create() {
 bool BatchRotatePopup::init() {
     if (!Popup::init(350.f, 270.f)) return false;
     setTitle("Batch Object Rotation");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 350.f, 270.f, "Batch Object Rotation", "Choose a target Object ID and rotation step. Preview the matching objects before Apply Rotation. Undo restores the previous rotations. The tool affects every matching object, not just the current selection.")) return false;
     m_info = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_info) return false;
     m_info->setPosition({175.f, 208.f});

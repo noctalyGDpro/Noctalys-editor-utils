@@ -124,10 +124,26 @@ The source files are intentionally flat under `src/` to match the repository lay
 All three tools operate on every object with the chosen Object ID, not on the editor's current selection. Preview before applying and test on a duplicate level. Changes are in the current editor session until the level is saved in Geometry Dash.
 
 
-## Version 1.0.5 — Eclipse-style UI pass
+## Version 1.1.0 — Eclipse-style UI pass
 - Reduced the Editor Utils popup height so it stays inside the editor viewport.
 - Kept the two-column tool list scrollable and gave rows more vertical spacing.
 - Replaced plain tool launch buttons with Geometry Dash's native square check togglers. One-shot tools open their own panels and use the checkbox as a selection indicator. Heatmap is the true on/off overlay toggle.
 - Replaced the tall Help alert with a compact, one-feature-at-a-time guide. The next-feature button stays at the middle-right, with a previous button on the left.
 - Increased the bottom-right gear launcher sprite scale from 0.12 to 0.36 and enlarged its touch target.
 - This source has not been compiled in this environment. Validate Windows x64 and Android arm64 with GitHub Actions before installing.
+
+
+## Version 1.1.0 — Persistent tool controls
+- Tool rows now use square gear controls to open each tool's settings popup.
+- Heatmap remains a checkmark-style on/off toggle and restores its checked state when the menu is reopened during the same game session.
+- Mod metadata and CMake project version are bumped to 1.1.0.
+- Windows and Android targets remain Geometry Dash 2.2091.
+
+
+## Version 1.1.1 — Tool UI polish
+- Refined the Editor Utils launcher list and removed the separate all-features guide.
+- Added a small contextual help button to each implemented tool popup.
+- Added a compact Heatmap help button at the top-right of the Heatmap row.
+- Reduced the vertical size of the tallest tool panels and tightened their scroll areas.
+- Kept Geometry Dash 2.2091 as the Windows and Android target.
+- Source prepared for Geode SDK 6.2.1; compile and in-game layout checks are still required on both platforms.

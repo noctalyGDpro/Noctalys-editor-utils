@@ -1,4 +1,5 @@
 #include "SyncCalibratorPopup.hpp"
+#include "ToolHelp.hpp"
 #include <algorithm>
 #include <sstream>
 
@@ -26,6 +27,7 @@ SyncCalibratorPopup* SyncCalibratorPopup::create() {
 bool SyncCalibratorPopup::init() {
     if (!Popup::init(340.f, 270.f)) return false;
     setTitle("NONG & Mashup Sync Calibrator");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 340.f, 270.f, "NONG & Mashup Sync Calibrator", "Use the small and large offset controls to adjust the preview value. Save, Restore, or Reset the session value, and step through checkpoints. This tool does not change actual song playback.")) return false;
 
     m_summary = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_summary) return false;

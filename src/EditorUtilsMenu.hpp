@@ -20,5 +20,4 @@ private:
     void onBatchRotate(cocos2d::CCObject* sender);
     void onBatchScale(cocos2d::CCObject* sender);
     void onObjectMirror(cocos2d::CCObject* sender);
-    void onHelp(cocos2d::CCObject* sender);
 };

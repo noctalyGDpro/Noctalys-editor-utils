@@ -1,4 +1,5 @@
 #include "OptimizerPopup.hpp"
+#include "ToolHelp.hpp"
 
 #include <Geode/binding/LevelEditorLayer.hpp>
 
@@ -79,11 +80,12 @@ OptimizerPopup* OptimizerPopup::create() {
 }
 
 bool OptimizerPopup::init() {
-    if (!geode::Popup::init(410.f, 315.f)) {
+    if (!geode::Popup::init(410.f, 285.f)) {
         return false;
     }
 
     this->setTitle("Smart Batch / Detail Optimizer");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 410.f, 285.f, "Smart Batch / Detail Optimizer", "Rescan the level to find possible exact-transform duplicates. Select candidate groups, preview the High Detail change, then mark selected extras as High Detail. Use Undo to restore the previous flags. Objects are not deleted.")) return false;
 
     scanLevel();
 
@@ -145,7 +147,7 @@ bool OptimizerPopup::init() {
     }
 
     auto* scroll = extension::CCScrollView::create(
-        { 366.f, 190.f },
+        { 366.f, 160.f },
         m_scrollContent
     );
     if (!scroll) {

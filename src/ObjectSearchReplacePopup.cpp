@@ -1,4 +1,5 @@
 #include "ObjectSearchReplacePopup.hpp"
+#include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
 #include <sstream>
@@ -19,6 +20,7 @@ ObjectSearchReplacePopup* ObjectSearchReplacePopup::create() {
 bool ObjectSearchReplacePopup::init() {
     if(!Popup::init(370.f,290.f))return false;
     setTitle("Object ID Search & Replace");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 370.f, 290.f, "Object ID Search & Replace", "Choose a search Object ID and a replacement Object ID. Preview counts matching objects before Apply changes their IDs. Undo restores the previous IDs. Save the level to keep changes.")) return false;
     m_report=CCLabelBMFont::create("Choose IDs, then preview matches.","chatFont.fnt");
     if(!m_report)return false;
     m_report->setAlignment(kCCTextAlignmentCenter);

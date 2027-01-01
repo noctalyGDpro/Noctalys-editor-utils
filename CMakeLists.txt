@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(NoctalysEditorUtils VERSION 1.0.5 LANGUAGES CXX)
+project(NoctalysEditorUtils VERSION 1.1.1 LANGUAGES CXX)
 
 file(GLOB_RECURSE MOD_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"

@@ -1,4 +1,5 @@
 #include "SmartGroupingPopup.hpp"
+#include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
 #include <sstream>
@@ -21,24 +22,25 @@ SmartGroupingPopup* SmartGroupingPopup::create() {
 }
 
 bool SmartGroupingPopup::init() {
-    if (!Popup::init(390.f, 330.f)) return false;
+    if (!Popup::init(390.f, 295.f)) return false;
     setTitle("Smart Object Grouping");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 390.f, 295.f, "Smart Object Grouping", "Select at least two objects and choose Make Group. Select Group, Ungroup, or move the active group with the direction buttons. Groups are temporary for the current editor session.")) return false;
     m_groups = s_groups;
     scan();
 
     m_status = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_status) return false;
-    m_status->setPosition({195.f, 285.f});
+    m_status->setPosition({195.f, 257.f});
     m_status->setScale(0.48f);
     m_status->setAlignment(kCCTextAlignmentCenter);
     m_mainLayer->addChild(m_status);
 
     m_listLayer = CCLayer::create();
     if (!m_listLayer) return false;
-    auto* scroll = extension::CCScrollView::create({350.f, 125.f}, m_listLayer);
+    auto* scroll = extension::CCScrollView::create({350.f, 100.f}, m_listLayer);
     if (!scroll) return false;
     scroll->setDirection(extension::kCCScrollViewDirectionVertical);
-    scroll->setPosition({20.f, 145.f});
+    scroll->setPosition({20.f, 130.f});
     m_mainLayer->addChild(scroll);
 
     auto* menu = CCMenu::create();

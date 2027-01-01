@@ -1,4 +1,5 @@
 #include "ObjectMirrorPopup.hpp"
+#include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
 #include <sstream>
@@ -22,6 +23,7 @@ ObjectMirrorPopup* ObjectMirrorPopup::create() {
 bool ObjectMirrorPopup::init() {
     if (!Popup::init(350.f, 270.f)) return false;
     setTitle("Object Position Mirror");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 350.f, 270.f, "Object Position Mirror", "Choose a target Object ID and mirror axis. Preview the matches, then Mirror to reflect their positions around the average center line. Undo restores positions. Sprite artwork is not flipped.")) return false;
     m_info = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_info) return false;
     m_info->setPosition({175.f, 208.f});

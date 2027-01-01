@@ -1,4 +1,5 @@
 #include "SmartAlignmentPopup.hpp"
+#include "ToolHelp.hpp"
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <algorithm>
 #include <cmath>
@@ -21,19 +22,20 @@ SmartAlignmentPopup* SmartAlignmentPopup::create() {
 }
 
 bool SmartAlignmentPopup::init() {
-    if (!Popup::init(430.f, 350.f)) return false;
+    if (!Popup::init(430.f, 315.f)) return false;
     setTitle("Smart Object Alignment");
+    if (!noctaly::ui::addToolHelpButton(m_mainLayer, 430.f, 315.f, "Smart Object Alignment", "Select objects in the list, then use Left, Right, Top, Bottom, or Center to align their center positions. Spread X/Y distributes three or more selected objects. Undo restores the last position change.")) return false;
     scan();
 
     m_status = CCLabelBMFont::create("", "chatFont.fnt");
     if (!m_status) return false;
-    m_status->setPosition({215.f, 305.f});
+    m_status->setPosition({215.f, 278.f});
     m_status->setScale(0.48f);
     m_mainLayer->addChild(m_status);
 
     m_listLayer = CCLayer::create();
     if (!m_listLayer) return false;
-    auto* scroll = extension::CCScrollView::create({390.f, 125.f}, m_listLayer);
+    auto* scroll = extension::CCScrollView::create({390.f, 90.f}, m_listLayer);
     if (!scroll) return false;
     scroll->setDirection(extension::kCCScrollViewDirectionVertical);
     scroll->setPosition({20.f, 165.f});
